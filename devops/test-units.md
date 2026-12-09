@@ -33,7 +33,7 @@ A estratégia adotada será baseada em testes unitários automatizados, com foco
 | Análise de valores-limite |	Verificar comportamentos nos limites permitidos. |
 | Testes de exceção	| Garantir o tratamento correto de entradas inválidas. |
 | Testes de regressão | Evitar que erros corrigidos voltem a ocorrer. |
-| Mocking |	Isolar dependências externas, como banco de dados, serviços e relógio do sistema.|
+| Mocking |	Isolar dependências externas, como banco de dados, serviços e relógio do sistema. |
 
 #### Padrão de implementação
 
@@ -58,6 +58,7 @@ Para implementação de testes unitários, será adotado o padrão AAA (Arrange,
 - Validar o cumprimento das regras de negócios; 
 - Identificar comportamentos incorretos; 
 
-#### Porque usar o padrão AAA: 
+> Porque usar o padrão AAA: 
+> Padronização de estrutura de implementação para todos os desenvolvedores, além de legibilidade para melhor compreensão do objetivo de cada teste, manutentabilidade, identificação de falhas, isolamento, escalabilidade, revisão de código e automação. 
 
-Padronização de estruturação 
+
