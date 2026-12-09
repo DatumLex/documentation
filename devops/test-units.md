@@ -1,0 +1,63 @@
+## Introdução
+
+Este documento estabelece os parâmetros e requisitos técnicos de Testes Unitários dentro da dimensão de DevOps da equipe Legacy Tech.
+
+### 1. Definição de unidade
+
+Os Testes Unitários atuam na validação isolada das menores unidades de código manipuláveis do sistema, como funções de importação e coleta de dados, testes de pipeline, NLP, integridade com o banco, métodos de serviços de API e componentes visuais individuais.
+
+### 2. Quando os testes são implementados? 
+
+Os testes unitários devem ser implementados durante o desenvolvimento, preferencialmente na mesma entrega da funcionalidade.
+
+- Nova funcionalidade: criação de testes para os comportamentos esperados.
+- Correção de bugs: criação de um teste que reproduza o erro antes da correção.
+- Refatoração: execução dos testes existentes para evitar regressões.
+- Funcionalidades existentes: inclusão gradual de testes para cenários ainda não cobertos.
+
+### 3. Responsáveis pela aplicação e correção de testes 
+
+| Responsável | Atribuição |
+|-------------|------------| 
+| Desenvolvedor	| Implementar testes e corrigir falhas relacionadas ao código. |
+| Revisor de código | Verificar a qualidade e a cobertura dos testes. | 
+| DevOps | Manter o pipeline e garantir a execução automatizada dos testes. |
+
+### 4. Qual a estratégia? 
+
+A estratégia adotada será baseada em testes unitários automatizados, com foco na validação das regras de negócio e na prevenção de regressões integrados ao pipeline de CI/CD.
+
+| Técnica |	Objetivo |
+|---------|----------|
+| Particionamento de equivalência |	Validar entradas válidas e inválidas. |
+| Análise de valores-limite |	Verificar comportamentos nos limites permitidos. |
+| Testes de exceção	| Garantir o tratamento correto de entradas inválidas. |
+| Testes de regressão | Evitar que erros corrigidos voltem a ocorrer. |
+| Mocking |	Isolar dependências externas, como banco de dados, serviços e relógio do sistema.|
+
+#### Padrão de implementação
+
+Para implementação de testes unitários, será adotado o padrão AAA (Arrange, Act, Assert), uma abordagem que organiza cada teste em três etapas, facilitando a leitura, manutenção e a identificação de falhas. 
+
+***Arrange (Preparar)***: etapa responsável por preparar o ambinte necessário para a execução do teste. 
+
+- Definir os dados de entrada; 
+- Configurar objetos e variáveis; 
+- Isolar depedências externas utilizando mocks; 
+- Definir o resultado esperado conforme a regra de negócio; 
+
+***Act (Executar)***: etapa responsável por executar a função ou método que está sendo testado. 
+- Executar a unidade de código; 
+- Capturar o resultado retornado; 
+- Foco em apenas um comportamento específico; 
+
+***Assert (Verificar)***: etapa responsável por validar se o comportamento obtido corresponde ao resultado esperado. 
+
+- Comparar resultados; 
+- Verificar exceções esperadas; 
+- Validar o cumprimento das regras de negócios; 
+- Identificar comportamentos incorretos; 
+
+#### Porque usar o padrão AAA: 
+
+Padronização de estruturação 
