@@ -68,3 +68,7 @@ Para implementação de testes unitários, será adotado o padrão AAA (Arrange,
 - Bloqueio do merge em caso de falhas ou cobertura insuficiente.
 - Preservação das regras de negócio.
 - Execução automatizada a cada Pull Request.
+
+### Diagrama que explica todo o processo 
+
+<img width="2542" height="2038" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/2ae463bc-6692-4f5a-9049-e1ab56247efe" />
