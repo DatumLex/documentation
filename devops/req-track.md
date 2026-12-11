@@ -18,6 +18,8 @@ In our engineering workflow, **Development (Req Track)** and **DevOps** work tog
 - **Req Track (Problem → Version Control):** ensures the team builds **the right product**, following **People → Processes → Tools**, connecting `Client (Problem)` → `Solution Proposal` → `Solution / Requirements` → `MVP` → `Product Backlog` → `DoR` → `Sprint Backlog` → `Version Control`, while keeping `Docs` updated.
 - **DevOps Pipeline (Version Control → Operations):** ensures the product is built, tested, and delivered **the right way**, connecting [Continuous Integration (CI)](continuous-integration.md), [Unit Tests](test-units.md), PostgreSQL integration tests, QA, [Continuous Deployment (CD)](continuous-deployment.md), and monitoring.
 
+![Development != DevOps — Req Track reference diagram](assets/development-vs-devops-req-track.png)
+
 ```mermaid
 flowchart LR
     C["Client (Xertica)<br/>Real problem"] <--> PS["Solution Proposal<br/>Vision · Personas · PDF v3.0"]
