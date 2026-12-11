@@ -10,10 +10,13 @@ Os Testes Unitários atuam na validação isolada das menores unidades de códig
 
 Os testes unitários devem ser implementados durante o desenvolvimento, preferencialmente na mesma entrega da funcionalidade.
 
-- Nova funcionalidade: criação de testes para os comportamentos esperados.
-- Correção de bugs: criação de um teste que reproduza o erro antes da correção.
-- Refatoração: execução dos testes existentes para evitar regressões.
-- Funcionalidades existentes: inclusão gradual de testes para cenários ainda não cobertos.
+| Momento | Quando implementar | Exemplo no DatumLex |
+|---|---|---|
+| **Nova funcionalidade** | Quando uma nova regra ou comportamento é desenvolvido. | Implementação do cálculo de dias de um período. |
+| **Correção de bugs** | Quando um defeito é identificado, preferencialmente antes da correção. | Corrigir uma falha no tratamento de anos bissextos. |
+| **Alteração de regra de negócio** | Quando o comportamento esperado da aplicação é modificado. | Alteração da data mínima permitida nas consultas. |
+| **Refatoração de código** | Quando o comportamento que será preservado ainda não possui cobertura suficiente. | Reestruturação da função de validação de períodos. |
+| **Identificação de lacunas de cobertura** | Quando são encontrados cenários relevantes ainda não testados. | Consultas com datas inicial e final iguais. |
 
 ### 3. Responsáveis pela aplicação e correção de testes 
 
