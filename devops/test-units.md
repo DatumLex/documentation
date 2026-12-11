@@ -1,4 +1,4 @@
-## Introdução
+### Introdução
 
 Este documento estabelece os parâmetros e requisitos técnicos de Testes Unitários dentro da dimensão de DevOps da equipe Legacy Tech.
 
@@ -61,4 +61,10 @@ Para implementação de testes unitários, será adotado o padrão AAA (Arrange,
 > Porque usar o padrão AAA: 
 > Padronização de estrutura de implementação para todos os desenvolvedores, além de legibilidade para melhor compreensão do objetivo de cada teste, manutentabilidade, identificação de falhas, isolamento, escalabilidade, revisão de código e automação. 
 
+### 5. Critérios de aprovação 
 
+- 100% dos testes unitários aprovados.
+- 80% de cobertura mínima sugerida para código novo.
+- Bloqueio do merge em caso de falhas ou cobertura insuficiente.
+- Preservação das regras de negócio.
+- Execução automatizada a cada Pull Request.
