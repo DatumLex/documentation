@@ -48,7 +48,9 @@ scope is a delivery boundary, not the limit of the long-term vision.
 Lawyers, magistrates, and judicial advisors are primary. Researchers and legal
 operations are secondary beneficiaries of reproducible exports. Student and
 exam-preparation features are outside the agreed scope. A single dashboard serves
-these professional needs without role-specific screens or complex permission tiers.
+these professional needs without role-specific screens; administrative authentication
+and per-court RBAC (`Master / Admin / Padrão`) were added during implementation for
+security and API governance without splitting the shared analytical experience.
 
 The [Personas and Primary Audiences](personas.md) document provides detailed
 needs, scenarios, and safeguards for each group.

@@ -102,4 +102,4 @@ DataJud `FactProcess` has one row per unique source document, weighted as one. S
 - API/catalog availability bounds what can be collected. An empty result or completed catalog traversal does not prove tribunal-wide completeness.
 - Resuming a run continues its saved cursor. It does not refresh all old source documents; use the documented update workflow or explicit `--updated-since` when appropriate.
 - Apply backend migrations when required by the selected pipeline/schema. Coordinate schema changes with the backend models and migrations.
-- Consult [ETL Overview](ETL-OVERVIEW.md), [STJ Architecture](STJ-ARCHITECTURE.md), and the [backend README](../backend/README.md) for design, lineage, and scheduling context.
+- Consult [ETL Overview](etl-overview.md), [Data Dictionary](data-dictionary.md), and the [backend README in `datumlex-core`](https://github.com/DatumLex/datumlex-core/blob/main/backend/README.md) for design, lineage, and scheduling context.

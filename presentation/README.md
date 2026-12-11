@@ -14,9 +14,10 @@ Each Sprint Review preserves product evolution, technical decisions, delivered w
 |---|---|---|---|---|
 | **Sprint 1** | September 27 | September 28–October 2 | [Google Slides](https://docs.google.com/presentation/d/15ZrHGEJONJXZg2ENUoq1YoI8AjIF6A7Wol1-tTPDVHM/edit?usp=sharing) | Delivered |
 | **Sprint 2** | October 25 | October 26–30 | [Sprint 2 Plan](../agile/sprint-2-plan.md) | Delivered |
-| **Sprint 3** | November 22 | November 23–27 | [Sprint 3 Delivery Snapshot](../agile/sprint-3-delivery.md) · [Live App](https://datumlex-core.vercel.app/) | Delivered |
+| **Sprint 3** | November 22 | November 23–27 | [Sprint 3 Delivery Snapshot](../agile/sprint-3-delivery.md) *(23/11 Review on `main`; Railway backend decommissioned after Dec 3 Solutions Fair)* | Delivered |
 | **Architecture, Scalability, Costs & 36-Month Support Proposal (v3.0)** | November 25 | Solutions Fair (Dec 3) | [DatumLex_Plano_Arquitetura_Escalabilidade_Custos_Suporte_v3.pdf](DatumLex_Plano_Arquitetura_Escalabilidade_Custos_Suporte_v3.pdf) | **Published (v3.0)** |
-| **Code Quality & Static Analysis (SonarCloud)** | Continuous | Continuous | [SonarCloud Dashboard](https://sonarcloud.io/project/overview?id=DatumLex_datumlex-core) · [PR #208 Quality Gate PASSED](https://sonarcloud.io/dashboard?id=DatumLex_datumlex-core&pullRequest=208) | **Live (A / A / A)** |
+| **Sprint 4 — DevOps & Requirements Traceability** | December 11 | December 11 | [Req Track](../devops/req-track.md) · [CI & SLA](../devops/continuous-integration.md) · [Unit Tests](../devops/test-units.md) · [CD & Health](../devops/continuous-deployment.md) | **In validation** |
+| **Code Quality & Static Analysis (Solutions Fair branch)** | November 25 | Solutions Fair (Dec 3) | [SonarCloud Dashboard](https://sonarcloud.io/project/overview?id=DatumLex_datumlex-core) *(validated on branch `fix/recover-datumlex-delivery` / PR #208, closed without merge into `main`)* | **Historical evidence** |
 
 The first two review windows also include planning for the following sprint.
 The [official academic calendar](../product/product-roadmap.md#academic-calendar)

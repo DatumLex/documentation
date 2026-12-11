@@ -2,14 +2,14 @@
 
 Central documentation repository for **DatumLex** — an analytical platform (Data Warehouse + Web Dashboard) for consolidating and analyzing judicial decisions, jurisprudence, and academic doctrines.
 
-> 🌐 Live platform (production): [datumlex-core.vercel.app](https://datumlex-core.vercel.app/)
+> 🌐 Production demo history: [datumlex-core.vercel.app](https://datumlex-core.vercel.app/) *(Vercel frontend remains hosted; the Railway backend/PostgreSQL instance used during Sprint 3 Review on Nov 23 and the Solutions Fair on Dec 3 was decommissioned afterward to avoid cloud charges — see Sprint 4 controlled CD in [devops/continuous-deployment.md](devops/continuous-deployment.md))*
 > 💻 Source code: [datumlex-core](https://github.com/DatumLex/datumlex-core)
-> 🛡️ Code Quality (SonarCloud): [DatumLex_datumlex-core](https://sonarcloud.io/project/overview?id=DatumLex_datumlex-core) — Quality Gate **PASSED** (`0 Bugs`, `0 Vulnerabilities`, 400+ automated tests)
+> 🧭 Sprint 4 DevOps & Req Track: [Req Track (US-38 / #209)](devops/req-track.md) · [CI & SLA](devops/continuous-integration.md) · [Unit Tests](devops/test-units.md) · [CD & Health](devops/continuous-deployment.md)
 > 📄 Architecture, Scalability, Costs & 36-Month Support Proposal (v3.0 PDF): [DatumLex_Plano_Arquitetura_Escalabilidade_Custos_Suporte_v3.pdf](presentation/DatumLex_Plano_Arquitetura_Escalabilidade_Custos_Suporte_v3.pdf)
 > 📋 Board / Backlog: [GitHub Project](https://github.com/orgs/DatumLex/projects/1/views/9?visibleFields=%5B%22Title%22%2C411889410%2C411889512%2C%22Assignees%22%2C%22Status%22%2C%22Sub-issues+progress%22%5D)
 > 🎯 Client features: [Product Backlog](#product-backlog)
-> 📅 Calendar: [official academic dates](product/product-roadmap.md#academic-calendar) — Sprint 1–3 delivered; Solutions Fair **December 3, 2026**.
-> 📌 Delivery snapshots: [Sprint 2 plan](agile/sprint-2-plan.md) · [Sprint 3 & Solutions Fair delivery](agile/sprint-3-delivery.md)
+> 📅 Calendar: [official academic dates](product/product-roadmap.md#academic-calendar) — Sprints 1–3 delivered; Solutions Fair **December 3, 2026**; Sprint 4 DevOps validation **December 2026**.
+> 📌 Delivery snapshots: [Sprint 2 plan](agile/sprint-2-plan.md) · [Sprint 3 & Solutions Fair delivery](agile/sprint-3-delivery.md) · [Sprint 4 Req Track](devops/req-track.md)
 
 ---
 
@@ -42,8 +42,8 @@ provide reliable, structured evidence that supports analysis and decision-making
 | **Team** | LegacyTech |
 | **Academic Partner** | Xertica (Juan Hassam, Gerson Rolim) |
 | **Professors / Evaluators** | Eduardo Sakaue, Juliana Pasquini |
-| **Stack** | Python 3.13 / Django 5.2, React 19 / Vite 8, PostgreSQL 18 (DW + Corpus), `spaCy 3.8 (pt_core_news_sm)` + `scikit-learn 1.9` (TF-IDF / Cosine Similarity), Google `Gemini 3.5 Flash-Lite` (RAG), Vercel (Frontend + Same-Origin Gateway) + Railway (API + PostgreSQL 18), GitHub Actions + SonarCloud |
-| **Production Dataset** | **32,000+ real official records** (~75 MB): 13,594 DataJud processes across 9 courts, 16,865 approved corpus items (13,944 decisions, 2,772 precedents, 149 doctrines), 1,474 `legal_reference` entries, and 46 curated TJDFT/STJ decisions with 135 verified literal NLP evidences |
+| **Stack (`main` + Sprint 4 DevOps)** | Python 3.13 / Django 5.2, React 19 / Vite 8, PostgreSQL (DW + Corpus), lexical & curated NLP v2, Google Gemini RAG, two-stage Linux CI (GitHub Actions, Ruff, ESLint), and gated Render CD (`devops/continuous-deployment.md`). *Solutions Fair branch (`fix/recover-datumlex-delivery`, PR `#208`, PDF v3.0):* added `spaCy 3.8` + `scikit-learn 1.9` TF-IDF, Vercel + Railway demo topology (Railway shut down post-Fair), and SonarCloud. |
+| **Delivered Dataset** | **Sprint 3 Review (`main`, Nov 23):** ~28k official records across 9 courts (`13,594` DataJud, `11,403` jurisprudence, `2,771` precedents, `142` doctrines), `248` lexical precedent links, and `8` curated decisions / `24` literal NLP evidences. **Solutions Fair expansion (Nov 25, PDF v3.0):** `32,000+` records (~75 MB) and `46` curated decisions / `135` literal evidences. |
 
 ## 👥 Team
 
@@ -52,9 +52,9 @@ provide reliable, structured evidence that supports analysis and decision-making
 | Pedro Mattos | Product Owner (P.O.) | [pedromattos11](https://github.com/pedromattos11) | |
 | Ed Wilson | Scrum Master | [EdWilsonsj](https://github.com/EdWilsonsj) | |
 | Abimael Souza | Developer | [Bima0195](https://github.com/Bima0195) | |
-| Thiago Chaves | Developer | [ThiagoChaves13](https://github.com/ThiagoChaves13) | |
 | Johnatan Coelho | Developer | [JohnatanCoelho](https://github.com/JohnatanCoelho) | |
-| Diego Vitvicki | QA | [dievit](https://github.com/dievit) | |
+
+> *Historical team note:* Diego Vitvicki (QA) and Thiago Chaves (Developer) participated in earlier sprints; their past commits and governance records remain preserved in Git history and [agile/strike-register.md](agile/strike-register.md). QA and review responsibilities are shared across the active team.
 
 ---
 
@@ -64,6 +64,7 @@ provide reliable, structured evidence that supports analysis and decision-making
 documentation/
 ├── agile/          → agile management, backlog, sprints
 ├── architecture/   → data modeling and ETL
+├── devops/         → Sprint 4 DevOps: Req Track, CI/SLA, unit tests, and CD
 ├── development/    → development, review, QA, and delivery workflow
 ├── design/         → visual identity and prototypes
 ├── product/        → product vision, audiences, roadmap, and references
@@ -71,6 +72,12 @@ documentation/
 ```
 
 ## 🔗 Documentation Index
+
+### DevOps & Requirements Traceability (Sprint 4)
+- [Req Track — Rastreabilidade de Requisitos (US-38 / #209)](devops/req-track.md)
+- [Integração Contínua (CI) e Monitoramento de SLA](devops/continuous-integration.md)
+- [Testes Unitários (Estratégia e Padrão AAA)](devops/test-units.md)
+- [Deploy Contínuo (CD) e Saúde da API](devops/continuous-deployment.md)
 
 ### Agile / Scrum
 - [Agile folder overview](agile/README.md)
@@ -133,9 +140,13 @@ indicators, comparisons, and thesis evidence for legal strategy and client
 communication. One shared dashboard serves lawyers, magistrates, and advisors;
 student/exam features and case/deadline management are outside this delivery plan.
 The [client alignment record](product/client-alignment.md) explains the decisions
-from August 31 through September 25, 2026, including Sprint 2 PDF/NLP feedback,
-multiselect filters, and unresolved backlog mismatches. The September 22/25 update
-records planning changes still to reconcile with the roadmap and Project.
+from August 31 through September 25, 2026, including Sprint 2 PDF/NLP feedback
+and multiselect filters. Those planning changes were reconciled on October 7, and
+the full planned-vs-delivered reconciliation across Sprints 1–4 — including
+pivots (such as BDJur → Pangea/BNP and Senado RIL, plus administrative RBAC by
+court while keeping a single shared analytical dashboard) — is documented in
+[devops/req-track.md](devops/req-track.md#4-evolu%C3%A7%C3%A3o-do-mvp--planejado-vs-realizado-sprints-1-a-4)
+and [agile/user-stories.md](agile/user-stories.md).
 
 ## Product Backlog
 
@@ -263,7 +274,7 @@ renegotiate or split scope.
 |---|---|
 | Student learning paths, OAB or competitive-exam preparation | The agreed audience is lawyers, magistrates, and judicial advisors. |
 | Case management, deadlines, and electronic filing | The product focuses on legal analytics and research. |
-| Separate portals or complex permission tiers for each professional role | A shared dashboard with interactive filters meets the agreed access model. |
+| Separate portals or role-specific dashboards for each professional profile | A single shared analytical dashboard meets the agreed UX; administrative authentication/RBAC (`Master / Admin / Padrão`) by court was added as a security and governance control without splitting the analytical experience. |
 
 Guaranteed case-outcome prediction and replacing professional legal judgment
 remain outside the product's purpose, not features deferred to a later sprint.

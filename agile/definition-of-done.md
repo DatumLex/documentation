@@ -73,7 +73,7 @@ For **Sprint 1**, release evidence must link the reviewed conceptual/logical/phy
 ## Review and board workflow
 
 1. The assignee completes the deliverable, performs applicable validation, attaches evidence, and moves `In progress → In review`.
-2. A reviewer checks the artifact and evidence. Diego coordinates QA, technical owners review their domains, and Ed Wilson supports documentation and traceability. Quality remains a team responsibility.
+2. A reviewer checks the artifact and evidence. QA and peer review are shared team responsibilities across active developers, while technical owners review their domains and Ed Wilson supports documentation and traceability.
 3. Corrections requiring active work return the item to `In progress`. If a dependency pauses work, record it and use `Backlog` under the [DoR workflow](definition-of-ready.md#board-transitions).
 4. After review, merge, and required deployment/acceptance, record completion and move to `Done`. Opening or merging a PR, reaching a planned date, or automatically closing an issue does not by itself prove DoD; check actual evidence.
 

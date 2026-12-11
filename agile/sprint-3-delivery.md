@@ -1,10 +1,10 @@
 # Sprint 3 & Solutions Fair Delivery Snapshot — DatumLex
 
-**Snapshot date:** November 25, 2026  
+**Snapshot date:** November 25, 2026 *(reconciled December 11, 2026)*  
 **Target milestones:** Sprint 3 Review (November 23–27, 2026) & Solutions Fair (December 3, 2026)  
-**Live application:** [https://datumlex-core.vercel.app/](https://datumlex-core.vercel.app/)  
-**Pull Request & CI:** [DatumLex/datumlex-core#208](https://github.com/DatumLex/datumlex-core/pull/208)  
-**SonarCloud Quality Gate:** [PASSED (`0 Bugs`, `0 Vulnerabilities`, `A / A / A`)](https://sonarcloud.io/dashboard?id=DatumLex_datumlex-core&pullRequest=208)
+**Production demo URL:** [https://datumlex-core.vercel.app/](https://datumlex-core.vercel.app/) *(Vercel frontend remains hosted; the Railway backend/PostgreSQL instance used during the Sprint 3 Review and Solutions Fair was decommissioned after December 3 to avoid cloud billing)*  
+**Branch & PR context:** The `main` branch holds the Sprint 3 Review baseline presented on November 23 (~28k records across 9 courts, 248 lexical precedent links, 8 curated decisions / 24 literal evidences, Excel/PDF exports, Gemini chat, and 398 automated tests) plus Sprint 4 DevOps hardening ([`devops/continuous-integration.md`](../devops/continuous-integration.md), [`devops/continuous-deployment.md`](../devops/continuous-deployment.md)). The expanded Solutions Fair dataset and `spaCy + TF-IDF` / SonarCloud hardening below were demonstrated from branch `fix/recover-datumlex-delivery` ([DatumLex/datumlex-core#208](https://github.com/DatumLex/datumlex-core/pull/208), `CLOSED` without merge into `main`).  
+**Requirements traceability & gaps:** See [devops/req-track.md](../devops/req-track.md) (Issue `#209`).
 
 ---
 
