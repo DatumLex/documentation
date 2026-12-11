@@ -1,4 +1,4 @@
-# DevOps — Integração Contínua (CI) e SLA | DatumLex
+# DevOps — Integração Contínua (CI)
 
 ### Introdução
 
