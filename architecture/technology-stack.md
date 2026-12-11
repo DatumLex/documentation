@@ -1,7 +1,7 @@
 # Technology Stack and Rationale
 
-**Last updated:** November 25, 2026  
-**Status:** Active production architecture (`datumlex-core.vercel.app` + Railway + PostgreSQL 18 + SonarCloud)
+**Last updated:** December 11, 2026 *(reconciling November 25 Solutions Fair stack with Sprint 4 `main`)*  
+**Status:** Reference production architecture demonstrated at Sprint 3 Review (Nov 23) and Solutions Fair (Dec 3). *Operational note:* Railway hosting was decommissioned after the Solutions Fair demo window to avoid ongoing cloud billing; Sprint 4 DevOps controls on `main` (two-stage Linux CI and gated Render CD) are documented in [`devops/continuous-integration.md`](../devops/continuous-integration.md) and [`devops/continuous-deployment.md`](../devops/continuous-deployment.md). The `spaCy + scikit-learn` engine and SonarCloud configuration were demonstrated from branch `fix/recover-datumlex-delivery` (PR `#208`, closed without merge into `main`).
 
 ## Purpose
 

@@ -193,6 +193,8 @@ If the minimum delivery does not fit, negotiate scope explicitly.
 
 ## Sprint planning and reporting
 
+> **Sprint 4 operational note (December 2026):** For the six Sprint 4 DevOps/process tasks (`#209`–`#214`), the team added explicit **hour timeboxes** (`Estimated Hours`) in each issue body, aligned with Scrum task-breakdown practices. Any story-point reference noted inside those task bodies serves only as relative scope sizing for the technical delivery; the GitHub Project `Estimate` field remains reserved for User Stories so points are never double-counted.
+
 - **Sprint** names planned delivery; **Start/End** describe execution dates. An
   epic is not a sprint even when its current Project field names one sprint.
 - Sum unique selected stories only. Do not add child tasks or epic totals. Blank

@@ -7,7 +7,16 @@ deliver those functions. The README defines a separate product backlog with its 
 product priorities; those IDs do not map one-to-one to this implementation catalog.
 The product summary creates no additional units for estimation.
 
-## Snapshot and reading guide
+## Sprint 1–4 Delivery Reconciliation (2026-12-11)
+
+The catalog below preserves the **October 7, 2026 planning baseline** for historical traceability. As of **December 11, 2026** (following Sprint 3 Review on November 23, the Solutions Fair on December 3, and Sprint 4 DevOps validation):
+
+- **Sprint 1 (`88/89` issues closed):** Delivered the DataJud → PostgreSQL DW → API → Dashboard foundation for **TJDFT** (only `US-23 / #74` API documentation remains open for consolidation).
+- **Sprint 2 (`34/46` issues closed):** Delivered **TJDFT + TJSP** expansion, PDF export, and initial NLP; BDJur access blockers were documented in [PR #180](https://github.com/DatumLex/datumlex-core/pull/180) and superseded by **Pangea/BNP** and **Senado RIL**. Several parent stories remain `OPEN` because full DoD acceptance criteria or cross-source validations are only partially met.
+- **Sprint 3 (`8/17` issues closed):** Delivered **9 courts** (`STJ`, `TJDFT`, `TJSP`, `TJMG`, `TJRJ`, `TJRS`, `TJPR`, `TRF1`, `TRF3`), Excel (`.xlsx`) export (`PR #197` / `PR #200`), grounded Gemini AI chat (`PR #205`), and auditable NLP v2 evidences. Parent stories with partial criteria (such as **US-38 / #130**) intentionally remain `OPEN` under DoD rigor rather than being prematurely closed.
+- **Sprint 4 (`#209`–`#214`, `#219`):** Focuses on DevOps and end-to-end traceability (`Req Track`, two-stage CI, unit/PostgreSQL tests, controlled CD, and API health monitoring). See the full planned-vs-delivered mapping and end-to-end **US-38** trace in [devops/req-track.md](../devops/req-track.md).
+
+## Snapshot and reading guide (Historical Baseline — 2026-10-07)
 
 Sprint 2 scope and priority snapshot refreshed on **2026-10-07** against the live [GitHub Project](https://github.com/orgs/DatumLex/projects/1)
 and `datumlex-core` issue bodies. Includes all **45 implementation user stories**:

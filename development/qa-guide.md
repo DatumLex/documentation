@@ -94,13 +94,15 @@ After merge, the author or QA reviewer must:
 3. Move the card to **Done** only when the Definition of Done is satisfied.
 4. Record any deferred issue as a new linked card; do not hide it in a comment.
 
-## Automated Quality Gates (CI/CD & SonarCloud)
+## Automated Quality Gates (CI/CD — Sprint 4 `main`)
 
-Every Pull Request into `main` is verified automatically before human review approval:
+Every Pull Request into `main` must use [`.github/pull_request_template.md`](https://github.com/DatumLex/datumlex-core/blob/main/.github/pull_request_template.md) (recording `Refs #<task>`, `DoR`, and `DoD`) and pass the consolidated two-stage GitHub Actions pipeline (`testes.yml` / `scripts/ci/pipeline.py`), detailed in [`devops/continuous-integration.md`](../devops/continuous-integration.md):
 
-1. **Automated Test Suite (`python scripts/test-report.py`)**: runs **400+ automated tests** across both Linux and Windows runners (backend Django/pytest unit & integration tests including NLP engine and append-only evidence integrity, frontend Node unit tests, and ETL/collector validation tools), producing an interactive HTML coverage dashboard (`backend/tests/relatorio-cobertura.html`) plus Sonar-compatible `backend-coverage.xml`, `backend-junit.xml`, and `frontend-lcov.info`.
-2. **Static Analysis & Linting**: `ruff check backend/src --select F` (Python) and `npm --prefix frontend run lint` (ESLint) must pass with zero critical errors, alongside `npm --prefix frontend run build`.
-3. **SonarCloud Quality Gate (`DatumLex_datumlex-core`)**: [public SonarCloud dashboard](https://sonarcloud.io/project/overview?id=DatumLex_datumlex-core) analyzes Security, Reliability, and Maintainability on every PR using `.sonarcloud.properties` and `sonar-project.properties`. A PR must pass the Quality Gate (`0 Bugs`, `0 Vulnerabilities`) before merge.
+1. **Stage 1 — Commit Build (Linux):** installs and verifies Python (`pip check`) and locked Node (`npm ci`) dependencies, runs strict **Ruff** (`python scripts/ci/lint.py backend`) and **ESLint**, fast Django checks, backend/frontend unit tests, and CI/CD/SLA control tests. Any failure blocks Stage 2 and prevents merge.
+2. **Stage 2 — Secondary Build (PostgreSQL + Frontend Build):** runs only after Stage 1 passes for the exact commit SHA; spins up an isolated PostgreSQL instance, checks and applies migrations, runs the full backend/ETL/NLP regression suite, builds the frontend, and generates coverage reports.
+3. **Mandatory Integrity Contexts:** `Test 1 - Reference idempotency` and `Test 3 - NLP evidence integrity` aggregate both stages and reject failure, cancellation, or skipped jobs.
+
+> *Historical Solutions Fair note:* On the separate Solutions Fair hardening branch (`fix/recover-datumlex-delivery`, PR `#208`, closed without merge into `main`), the team also validated `scripts/test-report.py` and a public SonarCloud Quality Gate (`DatumLex_datumlex-core`, `0 Bugs`, `0 Vulnerabilities`).
 
 ## Quick reviewer checklist
 

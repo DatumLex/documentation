@@ -1,7 +1,7 @@
 # Cloud Hosting, Multi-Sphere Scalability & 36-Month Cost Plan
 
-**Decision date:** November 25, 2026  
-**Status:** Adopted for production delivery and 36-month support proposal (supersedes [RENDER-HOSTING-RATIONALE.md](../design/RENDER-HOSTING-RATIONALE.md))  
+**Decision date:** November 25, 2026 *(updated December 11, 2026)*  
+**Status:** Adopted reference topology for the 36-month commercial/support proposal (supersedes [RENDER-HOSTING-RATIONALE.md](../design/RENDER-HOSTING-RATIONALE.md)). *Academic post-demo note:* After the December 3 Solutions Fair, the Railway backend/database instance was shut down to prevent billing; Sprint 4 controlled CD experiments on `main` use the existing Render services (`CD_ENABLED=false`) as documented in [devops/continuous-deployment.md](../devops/continuous-deployment.md).  
 **Executive PDF (PT-BR):** [DatumLex_Plano_Arquitetura_Escalabilidade_Custos_Suporte_v3.pdf](../presentation/DatumLex_Plano_Arquitetura_Escalabilidade_Custos_Suporte_v3.pdf)
 
 ---
