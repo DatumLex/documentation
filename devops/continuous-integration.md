@@ -1,180 +1,221 @@
-# DatumLex — Continuous Integration (CI) | Sprint 4
+# DevOps — Integração Contínua (CI) e SLA | DatumLex
 
-Status: proposed implementation; controls and scenarios have not yet been executed.
+### Introdução
 
-## Objective and method
+Este documento estabelece os parâmetros e requisitos técnicos de Integração Contínua e monitoramento de SLA da equipe Legacy Tech no DatumLex.
 
-Examine issues, PRs, CI runs, DoR/DoD documentation, and delivery records. Compare the defined process with what the evidence demonstrates. Do not confuse symptoms with causes or assign a failure to a sprint solely based on a PR date.
+O cliente interno é o próprio time de desenvolvimento. O objetivo é permitir que as novas tasks da quarta sprint sejam desenvolvidas, testadas e integradas por um processo automatizado, rastreável e seguro.
 
-## GitHub findings
+A organização utiliza as páginas de CI e processo da SQLutions como referência, adaptadas à arquitetura e às evidências do DatumLex.
 
-Reference inspection: December 6, 2026. PR duration is measured from opening, not from the beginning of development.
+### 1. Definição de Integração Contínua
 
-| Evidence | Finding | Impact / risk |
-|---|---|---|
-| [PR #181](https://github.com/DatumLex/datumlex-core/pull/181) | Open since October 23, with a conflict and no recorded review in the earlier inspection. | Delayed integration and potential rework. |
-| [PR #208](https://github.com/DatumLex/datumlex-core/pull/208) | 125 files, 38 commits, +13,462/-695 lines; opened November 25. | More difficult review and failure diagnosis. |
-| [PR #197](https://github.com/DatumLex/datumlex-core/pull/197) | Eight files, merged in 14 seconds, no recorded formal review. | Gap in independent review evidence. |
-| [PR #198](https://github.com/DatumLex/datumlex-core/pull/198) and [#199](https://github.com/DatumLex/datumlex-core/pull/199) | No formal reviews recorded in the earlier inspection. | Inconsistent evidence of review policy compliance. |
-| [PR #206](https://github.com/DatumLex/datumlex-core/pull/206) and [#207](https://github.com/DatumLex/datumlex-core/pull/207) | Opened November 22; checks passed that day, but neither was merged as of December 6. | Prolonged waiting time; exact cause requires confirmation. |
-| [PR #203](https://github.com/DatumLex/datumlex-core/pull/203) | Tests initially failed and subsequently passed; review and merge were recorded. | Positive example of feedback and correction. |
-| [Run 45687364924](https://github.com/DatumLex/datumlex-core/actions/runs/45687364924) | Tests and coverage failed on November 25 for PR #208; a subsequent run passed. | CI detected a failure before merge; this does not establish a production failure. |
-| [US-38 #130](https://github.com/DatumLex/datumlex-core/issues/130), [#131](https://github.com/DatumLex/datumlex-core/issues/131), [#132](https://github.com/DatumLex/datumlex-core/issues/132) | Tasks closed, acceptance checklists unchecked, story still open. | Acceptance evidence gaps; not proof that tests were omitted. |
-| [Task #209](https://github.com/DatumLex/datumlex-core/issues/209) | Opened December 4 at 21:41 BRT to investigate US-38 traceability. | Opportunity to demonstrate the workflow and record gaps. |
+A Integração Contínua executa verificações automatizadas sobre as contribuições para identificar falhas de qualidade, comportamento e integração antes de incorporar as alterações à `main`.
 
-## Sprint-by-sprint audit
+Linux é o ambiente oficial. Uma única pipeline no GitHub Actions possui dois estágios sequenciais:
 
-| Sprint | Available evidence | Remaining investigation |
-|---|---|---|
-| 1 | Documented DoR/DoD and client alignment; [US-23 #74](https://github.com/DatumLex/datumlex-core/issues/74) still open at inspection. | Validate the history of architectural decisions, source access, requirements, deliveries, and acceptance. |
-| 2 | [#177](https://github.com/DatumLex/datumlex-core/issues/177) recorded failing tests, an unsuitable npm workflow, and dependency findings; [#168](https://github.com/DatumLex/datumlex-core/issues/168) remains open. | Reconcile test, release, and acceptance evidence and actual sprint boundaries. |
-| 3 | US-38 and November PRs document review and acceptance evidence gaps; PR #208 declares a Sprint 3 delivery. | Confirm each PR's association with the sprint backlog, readiness criteria, review, and deployment. |
-
-This classification is partial; dates and titles do not replace project board history.
-
-## Causes to confirm
-
-- Oversized tasks or unresolved dependencies.
-- Reviews without consistent deadlines, ownership, or evidence.
-- Failure to apply controls defined in the DoR and DoD.
-- Lack of a frequent integration routine.
-- Technical or architectural decisions insufficiently validated with the responsible stakeholders.
-
-## Limitations
-
-Detailed main branch protection rules, reviews outside GitHub, GitHub Projects-only cards, Scrum events, and external acceptance could not be confirmed. Branch count alone does not establish a failure. Missing recorded evidence does not prove that an activity did not occur. Discuss the findings with the team and PO before concluding root causes.
-
-## Strategy
-
-Correct the process before choosing tools. Reuse GitHub Actions and Render, already employed by the project, provided they satisfy the required controls.
-
-| Problem / risk | Proposed action | Proposed owner | Expected evidence |
-|---|---|---|---|
-| Delayed integration | Split changes, aim for daily integration, and alert on overdue PRs. | Developers / CI | Merge history and alerts. |
-| Large PRs | Flag excessive change volume and justify exceptions. | Team / CI | PR size report. |
-| Inconsistent reviews | Require independent approval and mandatory checks. | Administrator / reviewers | Configuration and blocked merge attempt. |
-| Delay after approval | Define review ownership and deadlines; use conditional auto-merge where appropriate. | Team / CI | Time from final satisfied requirement to merge. |
-| Conflicts | Validate PRs against updated main; resolve or justify outstanding conflicts. | Developer / CI | Resolution record and checks. |
-| DoR/DoD gaps | Record readiness, criteria, review, and evidence; prevent completion without applicable validation. | PO / team | Issue with verifiable records. |
-| Risk of deploying an unvalidated version | Link deployment to successful CI on main. | CD / administrator | Matching validated and deployed SHAs. |
-| Post-deployment risk | Health checks, smoke tests, and documented recovery. | CD / team | Validation and recovery logs. |
-
-## Application to open work items
-
-| Existing item | Proposed use |
+| Estágio | Responsabilidade |
 |---|---|
-| [#209](https://github.com/DatumLex/datumlex-core/issues/209) — Trace Requirements to Delivery | Demonstrate requirement → US-38 → task → code → test → delivery → acceptance. |
-| [#130](https://github.com/DatumLex/datumlex-core/issues/130) — US-38, XLSX | Validate export, filters, and records; attach CI/CD evidence. |
-| [#168](https://github.com/DatumLex/datumlex-core/issues/168) — US-45, validation and publication | Reference for release requirements and deployment evidence. |
-| [#127](https://github.com/DatumLex/datumlex-core/issues/127) — US-37, PDF | Additional regression and smoke test scenario. |
+| Commit Build | Verificar dependências, qualidade, formatação, testes unitários e validações rápidas. |
+| Secondary Build | Validar PostgreSQL, migrações, coleta, importação, extração, processamento, agendamento, ETL, NLP, documentos, build do frontend e cobertura. |
 
-These stories originally belong to Sprints 2 and 3. Their use in Sprint 4 requires alignment with the PO; do not retrospectively change historical status or scope. CI/CD must serve the whole repository, not just one story.
+São utilizados Python, Django, PostgreSQL, Node.js, React/Vite, Ruff, ESLint, pytest e unittest. O Secondary Build depende da aprovação do Commit Build.
 
-## CI objective
+O identificador da versão é o código único de um commit no Git. Ele permite conferir se os testes e a eventual publicação correspondem à mesma versão.
 
-Reduce feedback time, encourage frequent integration, and ensure traceable technical checks before and after merge.
+### 2. Quando as validações são executadas?
 
-## Current baseline
+- Durante o desenvolvimento: executar localmente as verificações pertinentes.
+- Pull Requests para a `main`: executar os dois estágios obrigatórios.
+- Após integração na `main`: validar a versão integrada antes de avaliar sua publicação.
+- Correção de bugs: executar um teste de regressão que reproduza o problema.
+- Refatoração: preservar os comportamentos existentes por meio dos testes.
+- Execuções agendadas apenas para indicadores: coletar métricas, sem representar aprovação dos builds.
 
-The earlier repository inspection identified `testes.yml` and `reference-nlp-ci.yml`. They already run tests and integrity checks. Reuse them and avoid duplication. Confirm the current files and dependencies before editing.
+### 3. Responsáveis pela aplicação e correção
 
-## Proposed two-stage CI
-
-| Commit Build | Secondary Build |
+| Responsável | Atribuição |
 |---|---|
-| Ruff and ESLint | Integration and regression tests |
-| Python and JavaScript unit tests | Disposable PostgreSQL 17 and migrations |
-| Frontend build | ETL, NLP, evidence integrity, and coverage |
-| Fast feedback (initial target: up to 10 minutes) | In-depth validation with reproducible fixtures |
+| Desenvolvedor (DEV) | Implementar testes, corrigir falhas e manter status e responsável da task atualizados. |
+| Revisor de código | Avaliar alterações, testes, cobertura e rastreabilidade de forma independente. |
+| DevOps | Manter pipeline, automação do SLA, histórico persistente e evidências. |
+| Product Owner (PO) | Avaliar prioridade e garantir a atribuição de um responsável. |
+| Scrum Master (SM) | Atuar nos escalonamentos e na remoção de impedimentos. |
+| Administrador do repositório | Manter permissões, checks e proteções da `main`. |
 
-Secondary Build depends on successful Commit Build. Measure total duration; if sequential execution hinders daily integration, reconsider test distribution while preserving appropriate mandatory checks. Martin Fowler recommends fast feedback, not this specific configuration.
+### 4. Qual a estratégia?
 
-## Triggers and criteria
+A estratégia oferece retorno rápido antes de executar as validações mais completas.
 
-- PR targeting main: execute both stages and validate the integration candidate.
-- Push to main: revalidate the integrated version.
-- Mandatory check failure: block merge or deployment as applicable.
-- Main failure: notify the team and prioritize correction or reversion.
-- Independent review may run in parallel with tests; both are required for merge.
+| Técnica | Objetivo |
+|---|---|
+| Validação de dependências | Identificar inconsistências na preparação do ambiente. |
+| Ruff e verificações do frontend | Preservar qualidade e formatação do código. |
+| Testes unitários | Validar comportamentos isolados e prevenir regressões. |
+| Integração com PostgreSQL | Verificar componentes com um banco real, descartável e isolado. |
+| Validação de migrações | Identificar inconsistências na evolução da estrutura do banco. |
+| Build do frontend | Confirmar a compilação da aplicação. |
+| Cobertura | Evidenciar código exercitado e lacunas de teste. |
+| Checks obrigatórios | Impedir aprovação de validações incompletas ou reprovadas. |
 
-## Proposed configuration
+#### Padrão de execução
 
-```yaml
-# Conceptual skeleton — not a complete executable workflow.
-jobs:
-  commit-build:
-    runs-on: ubuntu-latest
-    steps:
-      # Reuse verified project commands.
-  secondary-build:
-    needs: commit-build
-    runs-on: ubuntu-latest
-    steps:
-      # Configure PostgreSQL and run integration tests.
+**Commit Build — validar rapidamente:** preparar dependências, executar qualidade e formatação, testes unitários, testes de utilitários do frontend e testes dos controles de CI, CD e SLA. Testar os controles de CD não executa deploy.
+
+**Secondary Build — validar a integração:** iniciar somente após sucesso do primeiro estágio; usar PostgreSQL isolado; validar migrações e a suíte completa do backend; executar os processos de dados; compilar o frontend e gerar cobertura.
+
+**Consolidação — verificar a elegibilidade:** reunir resultados, duração e cobertura; vincular evidências à task, versão e Pull Request; respeitar revisão independente e proteções da `main`.
+
+Os contextos existentes `Test 1 - Reference idempotency` e `Test 3 - NLP evidence integrity` devem exigir os dois estágios completos e aprovados. Falha, cancelamento, ausência ou estágio ignorado não equivalem a aprovação.
+
+Os testes relevantes antes distribuídos no job Windows permanecem na suíte Linux. Os dois testes específicos de PowerShell continuam disponíveis como diagnóstico manual, sem obrigatoriedade de Windows e sem contornar políticas de execução. Quatro testes de processamento saíram da seleção rápida, mas continuam na suíte PostgreSQL; a descoberta completa não foi reduzida.
+
+> Por que dois estágios: reduzir o tempo de retorno ao desenvolvedor e executar a integração somente após a aprovação das verificações iniciais.
+
+### 5. Critérios de aprovação
+
+- Todos os testes obrigatórios aprovados.
+- Qualidade e formatação aprovadas.
+- Commit Build e Secondary Build concluídos com sucesso.
+- Checks obrigatórios de integridade aprovados.
+- Funcionalidades e regras de negócio preservadas.
+- Evidências vinculadas à task, versão e Pull Request.
+- Aprovação independente conforme a proteção da `main`.
+- Nenhuma remoção de teste ou desativação de regra apenas para aprovar o pipeline.
+
+Não se apresenta uma meta sugerida de cobertura como controle já implementado. Um limite para código novo precisa ser formalizado e configurado antes de ser declarado bloqueio automático.
+
+### 6. Monitoramento de SLA das tasks
+
+#### Escopo e prazos
+
+Monitorar exclusivamente as tasks #209 a #214 da Sprint 4 no Product Backlog. A verificação ocorre a cada hora, considerando horas corridas.
+
+| Condição | Prazo desde o início da condição | Notificação |
+|---|---:|---|
+| Task permanece em In Progress | 24 horas | DEV responsável e PO |
+| Task permanece em In Progress | 36 horas | SM, como escalonamento |
+| Task permanece sem responsável, independentemente do status | 24 horas | PO, solicitando atribuição de DEV |
+| Task permanece sem responsável, independentemente do status | 36 horas | SM, como escalonamento |
+
+Sem responsável, não existe DEV para mencionar; o comentário deve explicitar essa condição. As contas GitHub do PO e do SM precisam ser configuradas e verificadas antes da ativação.
+
+#### Regras de contagem
+
+- Iniciar a contagem de In Progress na transição confiavelmente observada para esse status.
+- Iniciar a contagem de ausência de dono quando essa condição for confiavelmente observada.
+- Manter as duas contagens independentes: uma task em Backlog com dono não inicia contagem; uma task em Backlog sem dono inicia a contagem de ausência de responsável.
+- Contar 24 e 36 horas a partir do mesmo início de cada condição. O escalonamento ocorre 12 horas após o primeiro limite.
+- Sair de In Progress encerra seu intervalo; atribuir um DEV encerra o intervalo sem dono. Uma condição não reinicia a outra.
+- Preservar intervalos anteriores. Uma nova ocorrência inicia um novo intervalo.
+- Não usar `updated_at` da issue como horário de mudança de status.
+- Sem histórico confiável, usar a primeira observação e registrar que o tempo medido é um limite inferior, não a duração real conhecida.
+
+#### Notificações e histórico
+
+Registrar comentários na issue com menções às contas GitHub dos responsáveis. Preservar condição, início observado, tempo decorrido, limite, destinatários e identificador da notificação enviada.
+
+Consolidar condições simultâneas em um comentário, sem repetir destinatários. Notificar cada limite uma vez por ocorrência. Enquanto o problema persistir, repetir lembretes a cada 24 horas após a última notificação bem-sucedida da condição, incluindo o SM após o escalonamento.
+
+Avaliar o limite de 36 horas independentemente dos lembretes para não atrasar o escalonamento. O agendamento horário pode sofrer atraso; não há garantia de envio exatamente no instante de 24 ou 36 horas.
+
+Restaurar o histórico persistente confiável antes de processar as tasks. Simulações não devem comentar nem reiniciar o histórico. Em falha de API ou restauração, interromper as notificações e registrar erro sem informações confidenciais.
+
+#### Situação da implementação
+
+**As regras novas de aviso ao PO, escalonamento em 36 horas e contagem independente de tasks sem dono são requisitos documentados, ainda pendentes de implementação e validação.** Os 32 testes de SLA anteriormente aprovados validam a versão anterior, não essas funcionalidades novas.
+
+A ativação depende de `SLA_PROJECTS_TOKEN` com leitura do Projects da organização, permissão de escrita de comentários nas issues e contas DEV/PO/SM verificadas. O histórico existente deve ser preservado durante a evolução da automação.
+
+Devem ser testados: Backlog, In Progress abaixo e acima dos limites, ausência de dono, transições de status e responsável, condições simultâneas, duplicidades, lembretes, falta de destinatário e falha de API ou restauração.
+
+O SLA integra esta documentação de CI como acompanhamento do processo de desenvolvimento. Seu workflow horário não constitui outra pipeline de CI da aplicação. O atraso gera alertas; não foi criado um bloqueio de merge por SLA.
+
+```mermaid
+flowchart TD
+    A[Verificar tasks a cada hora e restaurar histórico] --> B[Acompanhar In Progress e ausência de dono]
+    B --> C{24 horas?}
+    C -->|Sim| D[Avisar DEV e PO ou somente PO se não houver dono]
+    B --> E{36 horas?}
+    E -->|Sim| F[Escalar ao SM]
+    D --> G[Evitar duplicidade e preservar histórico]
+    F --> G
+    G --> H[Lembrar a cada 24 horas enquanto persistir]
 ```
 
-Review existing `main` protection and configure mandatory PRs, independent approval, required checks, and validation against updated main. Assess auto-merge and deletion of merged branches without affecting shared branches. Do not assume existing protection is absent: its details were not accessible.
+### 7. Resultados e evidências
 
-## Monitoring
+A validação local pareada utilizou Linux via WSL2, Python 3.13.18, Node.js 24.24.0 e PostgreSQL 17.12, sem banco de produção.
 
-Collect PR duration, change size, review waiting time, merge frequency, conflicts, run duration, and run results through the GitHub API. Suggested initial alerts: PR open beyond one working day and changes exceeding 500 lines, subject to adjustment and justification; do not automatically block based on size or time.
+| Validação | Resultado após a correção |
+|---|---:|
+| Testes unitários rápidos do backend | 83 aprovados |
+| Suíte PostgreSQL | 291 aprovados, 3 ignorados preexistentes |
+| Controles de CI | 26 aprovados |
+| Controles de CD e saúde da API | 29 aprovados |
+| SLA anterior | 32 aprovados |
+| Ruff e formatação afetada | Aprovados |
+| Cobertura de linhas do backend | 86,11% |
+| Cobertura de ramificações do backend | 75,03% |
 
-## Evidence and acceptance
+Os três testes ignorados correspondem a dois casos exclusivos de PowerShell e um caso opcional dependente de evidência NLP local. Os dois diagnósticos PowerShell passaram em contexto normal de usuário Windows.
 
-- Links to failed and successful runs in both stages.
-- Merge attempt blocked by a pending check or review.
-- Approved and merged PR linked to its issue.
-- Successful CI on main with recorded SHA.
-- Metrics collected and discussed by the team.
+Os testes e o build do frontend passaram. A cobertura de utilitários Node foi de 32/32 linhas e 28/28 ramificações; isso não representa cobertura completa dos componentes React. A medição suplementar dos controles foi de 72%, com limitação de subprocessos, e não substitui a cobertura dos estágios.
 
-Do not use production credentials or data in automated tests. Record final commands, protection rules, and results after implementation; this document does not establish that the pipeline has been deployed.
+| Estágio | Antes | Depois |
+|---|---:|---:|
+| Commit Build | 37,419 s | 20,896 s |
+| Secondary Build | 67,897 s | 48,005 s |
+| Total | 105,316 s | 68,901 s |
 
-## Practical CI scenarios
+Os testes rápidos anteriores eram 87; os quatro casos transferidos permanecem na suíte completa. A suíte PostgreSQL e a cobertura foram preservadas. Os tempos são uma observação local pareada, não garantia de desempenho no GitHub Actions.
 
-| ID | Procedure | Expected result | Evidence to attach |
-|---|---|---|---|
-| CI-01 | Introduce a controlled unit test failure in a test PR. | Commit Build fails; Secondary Build does not start; merge blocked. | Run link and PR checks. |
-| CI-02 | Correct the previous failure. | Commit Build passes. | Corrective run and SHA. |
-| CI-03 | Introduce an integration failure in an isolated branch that passes the first stage. | Secondary Build fails; merge blocked. | Test log and failed check. |
-| CI-04 | Fix tests and attempt merge without independent approval. | Merge blocked by review rule. | PR state. |
-| CI-05 | Obtain approval and satisfy required checks. | Merge authorized; main CI runs. | Review, merge, and run. |
-| MON-01 | Use a historical overdue PR or controlled fixture. | Monitoring records delay and emits an alert. | Report or notification. |
-| MON-02 | Evaluate a large or conflicting PR. | Monitoring records the occurrence. | Report and team decision. |
-| TRACE-01 | Trace US-38 #130 and task #209. | Requirement, DoR, task, PR, tests, release, and acceptance are traceable; gaps are explicit. | Links and PO record. |
+Comandos reproduzíveis, executados no repositório de código `datumlex-core` com PostgreSQL descartável:
 
-## Evaluation metrics
-
-| Metric | Measurement | S1–S3 baseline | Initial S4 target |
-|---|---|---|---|
-| Integration frequency | Merges per working day per active developer; account for days without planned code changes. | Collect per sprint | Daily when integrable changes exist. |
-| PR duration | Median and P90 from opening to merge; report open PRs separately. | Examples identified; collect full series. | Reduce. |
-| PR size | Median and P90 of added + deleted lines and file count. | PR #208: 14,157 lines and 125 files; not an average. | Reduce and justify exceptions. |
-| Merge without recorded review | Merges without recorded approval / all merges. | Cases #197, #198, #199; collect rate. | Zero where review is mandatory. |
-| Conflicts | Conflicting PRs and resolution time; periodic snapshots. | #181 identified. | Reduce. |
-| Commit Build duration | Start to finish; queue time recorded separately. | Collect. | Up to 10 minutes initially. |
-| Traceability | Deliveries with required evidence / evaluated deliveries. | US-38 gaps. | Complete applicable evidence. |
-
-## Evidence record per execution
-
-```markdown
-- Scenario / issue:
-- Date and environment:
-- SHA and PR:
-- Expected result:
-- Observed result:
-- CI link:
-- Deployment link:
-- Smoke test evidence:
-- Reviewer / applicable acceptance:
-- Limitations and next action:
+```text
+python scripts/ci/pipeline.py all
+python -m unittest discover -s scripts/ci/tests -v
+python -m unittest discover -s scripts/devops/tests -v
+python -m unittest discover -s scripts/tests -v
+python scripts/ci/lint.py backend
 ```
 
-## Conclusion
+A simulação local controlada está disponível em `all --simulate-unit-failure --output output/ci/failure-demo`. Nunca fornecer credenciais de produção como `CI_DATABASE_URL`.
 
-Present at the retrospective: original failure, confirmed cause (or hypothesis), implemented control, execution evidence, before/after metric, and team decision. If the sample is insufficient to establish quantitative improvement, demonstrate control effectiveness and record measurement as pending.
+Evidências históricas:
 
-## References
+- [CI completo anterior na main](https://github.com/DatumLex/datumlex-core/actions/runs/48445321320).
+- [Execução de indicadores com builds ignorados](https://github.com/DatumLex/datumlex-core/actions/runs/48464365725), que não autoriza publicação.
+- [Falha anterior de credencial do SLA](https://github.com/DatumLex/datumlex-core/actions/runs/48525136848), ocorrida antes da restauração do estado.
 
-- [Martin Fowler — Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html)
-- [DoR](https://github.com/DatumLex/documentation/blob/main/agile/definition-of-ready.md)
-- [DoD](https://github.com/DatumLex/documentation/blob/main/agile/definition-of-done.md)
+A correção Linux local `61faacbae865bf3ec725e76d3cecbbe4568f5a96` corresponde aos arquivos testados. A comparação partiu de `96d5cb07d78837342abaf2e027d8f26b8e0b4f62`, com checksum de integridade do conjunto de alterações `493265dc224a43c72857739dd13af799b56a6a98fb3b37aa67f36e0ae3bd08a7`.
+
+Os relatórios locais do código estão em `documentation/devops/linux-two-stage-validation-2026-12-10.md` e `documentation/devops/evidence/linux-two-stage-ci-2026-12-10.json`, ainda não publicados na main do código. Os links históricos não comprovam a correção Linux não publicada.
+
+### 8. Pendências e limites
+
+- Publicar e validar a correção Linux no GitHub Actions mediante autorização específica para o código.
+- Demonstrar no ambiente hospedado o bloqueio do segundo estágio após falha unitária e remover a falha temporária.
+- Confirmar proteções e aprovação independente para a versão candidata.
+- Implementar e validar as novas regras de SLA sem perder histórico.
+- Demonstrar rastreabilidade e eficácia pelas novas tasks da Sprint 4, sem reexecutar indiscriminadamente sprints anteriores.
+
+O [deploy está documentado separadamente](continuous-deployment.md). A aprovação do CI não autoriza, por si só, publicação em produção.
+
+### Diagrama do CI
+
+```mermaid
+flowchart TD
+    A[Task e Pull Request] --> B[Commit Build em Linux]
+    B --> C{Aprovado?}
+    C -->|Não| D[Bloquear integração e não executar Secondary Build]
+    C -->|Sim| E[Secondary Build com PostgreSQL isolado]
+    E --> F{Aprovado?}
+    F -->|Não| D
+    F -->|Sim| G[Checks obrigatórios e revisão independente]
+    G --> H[Elegível para integração]
+```
+
+### Referências
+
+[Ambiente de CI da SQLutions](https://github.com/SQLutionsFATEC/API-5-Semestre/wiki/DevOps-%E2%80%90-Continuous-Integration) e [processo de CI](https://github.com/SQLutionsFATEC/API-5-Semestre/wiki/Processo-%E2%80%90-Continuous-Integration), consultados em 10 de dezembro de 2026, versão da Wiki `bf8153ae8590bf83de15484ef8acb67b15c04324`. Não foram transferidos resultados de produção, credenciais ou estimativas de custo da referência.
