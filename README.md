@@ -74,10 +74,10 @@ documentation/
 ## 🔗 Documentation Index
 
 ### DevOps & Requirements Traceability (Sprint 4)
-- [Req Track — Rastreabilidade de Requisitos (US-38 / #209)](devops/req-track.md)
-- [Integração Contínua (CI) e Monitoramento de SLA](devops/continuous-integration.md)
-- [Testes Unitários (Estratégia e Padrão AAA)](devops/test-units.md)
-- [Deploy Contínuo (CD) e Saúde da API](devops/continuous-deployment.md)
+- [Req Track — Requirements Traceability (US-38 / #209)](devops/req-track.md)
+- [Continuous Integration (CI) and SLA Monitoring](devops/continuous-integration.md)
+- [Unit Tests (Strategy and AAA Pattern)](devops/test-units.md)
+- [Continuous Deployment (CD) and API Health](devops/continuous-deployment.md)
 
 ### Agile / Scrum
 - [Agile folder overview](agile/README.md)
@@ -145,7 +145,7 @@ and multiselect filters. Those planning changes were reconciled on October 7, an
 the full planned-vs-delivered reconciliation across Sprints 1–4 — including
 pivots (such as BDJur → Pangea/BNP and Senado RIL, plus administrative RBAC by
 court while keeping a single shared analytical dashboard) — is documented in
-[devops/req-track.md](devops/req-track.md#4-evolu%C3%A7%C3%A3o-do-mvp--planejado-vs-realizado-sprints-1-a-4)
+[devops/req-track.md](devops/req-track.md#4-mvp-evolution--planned-vs-delivered-sprints-1-to-4)
 and [agile/user-stories.md](agile/user-stories.md).
 
 ## Product Backlog

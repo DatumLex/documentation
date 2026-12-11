@@ -1,32 +1,32 @@
-# DevOps — Req Track (Rastreabilidade de Requisitos)
+# DevOps — Req Track (Requirements Traceability)
 
-### Introdução
+### Introduction
 
-Este documento estabelece o processo, os critérios e as evidências de **Req Track (Requirements Tracking)** da equipe **LegacyTech** no projeto **DatumLex**, atendendo à entrega da task [#209 — Trace Requirements to Delivery](https://github.com/DatumLex/datumlex-core/issues/209).
+This document defines the **Req Track (Requirements Tracking)** process, rules, and evidence for the **LegacyTech** team in the **DatumLex** project, fulfilling Sprint 4 task [#209 — Trace Requirements to Delivery](https://github.com/DatumLex/datumlex-core/issues/209).
 
-Um software é uma ferramenta tecnológica criada para resolver um problema real de pessoas e organizações. O papel do **Req Track** — sob responsabilidade de macrogestão do **Product Owner (PO)** em colaboração com o time — é garantir a **rastreabilidade bidirecional** entre o problema do cliente e o código versionado:
+Software is a technological tool built to solve a real-world problem. The goal of **Req Track** — led by the **Product Owner (PO)** together with the team — is to keep **two-way traceability** between the client's problem and versioned code:
 
-- **Sentido direto (do cliente ao código):** provar como uma dor real do cliente se transformou em proposta de solução, requisito, item priorizado no Product Backlog, história pronta pelo Definition of Ready (DoR), tarefa no Sprint Backlog, alteração no controle de versão (branch, commit e Pull Request), teste automatizado e aceite.
-- **Sentido inverso (do código ao cliente):** permitir que qualquer revisor abra um arquivo ou Pull Request em `datumlex-core` e volte pelos links até o requisito de negócio que justificou aquela mudança.
+- **Forward (from client to code):** show how a real client need becomes a solution proposal, requirement, prioritized Product Backlog item, Definition of Ready (DoR) check, Sprint Backlog task, version control change (branch, commit, Pull Request), automated test, and PO acceptance.
+- **Backward (from code to client):** let any reviewer open a file or Pull Request in `datumlex-core` and follow the links back to the original business requirement.
 
 ---
 
-### 1. Definição de Req Track e fronteira `Desenvolvimento != DevOps`
+### 1. Definition of Req Track and the `Development != DevOps` boundary
 
-No fluxo de engenharia do projeto, **Desenvolvimento (Req Track)** e **DevOps** cumprem papéis complementares e conectados por evidências objetivas:
+In our engineering workflow, **Development (Req Track)** and **DevOps** work together through verifiable evidence:
 
-- **Req Track (do Problema ao Version Control):** assegura que o time construa **o produto certo**, com base no tripé **Pessoas → Processos → Ferramentas**, conectando `Cliente (Problema)` → `Proposta de Solução` → `Requisitos / MVP` → `Product Backlog` → `DoR` → `Sprint Backlog` → `Version Control`, com registro contínuo em `Docs`.
-- **Esteira DevOps (do Version Control à Operação):** assegura que o produto seja construído, validado e publicado **do jeito certo**, integrando [Integração Contínua (CI)](continuous-integration.md), [Testes Unitários](test-units.md), testes com PostgreSQL, QA, [Deploy Controlado (CD)](continuous-deployment.md) e monitoramento.
+- **Req Track (Problem → Version Control):** ensures the team builds **the right product**, following **People → Processes → Tools**, connecting `Client (Problem)` → `Solution Proposal` → `Solution / Requirements` → `MVP` → `Product Backlog` → `DoR` → `Sprint Backlog` → `Version Control`, while keeping `Docs` updated.
+- **DevOps Pipeline (Version Control → Operations):** ensures the product is built, tested, and delivered **the right way**, connecting [Continuous Integration (CI)](continuous-integration.md), [Unit Tests](test-units.md), PostgreSQL integration tests, QA, [Continuous Deployment (CD)](continuous-deployment.md), and monitoring.
 
 ```mermaid
 flowchart LR
-    C["Cliente (Xertica)<br/>Problema real"] <--> PS["Proposta de Solução<br/>Visão · Personas · PDF v3.0"]
-    PS --> REQ["Solução / Requisitos<br/>client-alignment · roadmap"]
+    C["Client (Xertica)<br/>Real problem"] <--> PS["Solution Proposal<br/>Vision · Personas · PDF v3.0"]
+    PS --> REQ["Solution / Requirements<br/>client-alignment · roadmap"]
     REQ -->|MVP| PB["Product Backlog<br/>Epic · User Story · MoSCoW · Planning Poker"]
-    PB -->|DoR| SB["Sprint Backlog<br/>Tasks · Responsáveis · Dependências"]
-    SB --> VC["Version Control (Git)<br/>Branch · Commit · PR · Código"]
-    VC --> CI["CI / Testes / BD / QA<br/>Pipeline 2 estágios"]
-    CI --> CD["CD / Monitoramento<br/>Publicação controlada"]
+    PB -->|DoR| SB["Sprint Backlog<br/>Tasks · Assignees · Dependencies"]
+    SB --> VC["Version Control (Git)<br/>Branch · Commit · PR · Code"]
+    VC --> CI["CI / Tests / DB / QA<br/>Two-stage pipeline"]
+    CI --> CD["CD / Monitoring<br/>Controlled release"]
     REQ -.-> DOCS["Docs (DatumLex/documentation)"]
     PB -.-> DOCS
     SB -.-> DOCS
@@ -36,152 +36,152 @@ flowchart LR
 
 ---
 
-### 2. Problemas identificados no Scrum e como combater com DevOps
+### 2. Scrum Problems Found and DevOps Controls Applied
 
-A auditoria das Sprints 1–3 e o diagnóstico de engenharia da Sprint 4 identificaram falhas reais de rastreabilidade e processo. Em vez de ocultá-las, a equipe documentou os problemas e instituiu controles técnicos e processuais na Sprint 4:
+The Sprints 1–3 review and Sprint 4 CI diagnosis found real process gaps. Instead of hiding them, the team recorded each gap and added process and DevOps controls in Sprint 4:
 
-| Problema identificado | Consequência observada | Como combater com Processo + DevOps |
+| Problem identified | Observed impact | How we address it with Process + DevOps |
 |---|---|---|
-| Falta de rastreabilidade completa em commits e PRs | Dificuldade em comprovar qual requisito ou task originou determinada alteração no código (ex.: PR `#197` sem `Refs #132` no commit). | Padronizar branches, commits e tornar obrigatório o template de PR ([`.github/pull_request_template.md`](https://github.com/DatumLex/datumlex-core/blob/main/.github/pull_request_template.md)) com vínculos `Refs #`, `DoR` e `DoD`. |
-| Histórias sem estimativa ou sem `Readiness review` registrado | Dificuldade de prever capacidade da sprint e de auditar quando a história atingiu prontidão (DoR). | Aplicar o [Definition of Ready](../agile/definition-of-ready.md) antes da transição `Backlog → Ready`, registrando o `Readiness review` na issue (como aplicado em `#209`). |
-| Issues encerradas sem evidência documental completa | Tasks fechadas apenas por existência de código (ex.: `#131` sem documento separado de contrato), gerando risco de aceite prematuro. | Exigir evidências objetivas do [Definition of Done](../agile/definition-of-done.md) antes do fechamento e manter User Stories abertas quando houver pendências nos critérios de aceite. |
-| Testes desatualizados ou acoplados | Falhas na validação do comportamento esperado após mudanças de contrato ou ambiente. | Revisar e ampliar testes unitários e de integração junto com a entrega ([`test-units.md`](test-units.md)). |
-| Workflows independentes sem barreira de qualidade compartilhada | Execuções desnecessárias e código com falha de lint/unitário chegando a etapas pesadas. | Consolidar pipeline único em dois estágios sequenciais (`Commit Build` → `Secondary Build` em [`continuous-integration.md`](continuous-integration.md), PR `#216`). |
-| Divergência entre o andamento das tasks e a conclusão das histórias | Tasks filhas fechadas (`2/2`) enquanto critérios da User Story pai permanecem parciais (ex.: US-38 `#130`). | Separar explicitamente conclusão técnica de task e **aceite de valor pelo PO** na User Story, registrando gaps e acompanhamento de SLA das tasks. |
+| Incomplete traceability in commits and PRs | Hard to trace which requirement or task generated a code change (e.g., PR `#197` did not include `Refs #132` in the commit message). | Standardize branches/commits and enforce [`.github/pull_request_template.md`](https://github.com/DatumLex/datumlex-core/blob/main/.github/pull_request_template.md) with `Refs #`, `DoR`, and `DoD` sections. |
+| Stories without recorded `Readiness review` or estimates | Harder to plan sprint capacity and verify when a story became ready (DoR). | Apply [Definition of Ready](../agile/definition-of-ready.md) before `Backlog → Ready` and log a `Readiness review` comment on the issue (applied on `#209`). |
+| Issues closed without complete documentation evidence | Tasks closed based only on code (e.g., `#131` without a separate contract document), risking premature completion. | Require [Definition of Done](../agile/definition-of-done.md) evidence before closing and keep parent User Stories open when acceptance criteria are partial. |
+| Outdated or coupled tests | Behavior regressions when contracts or environments change. | Update and expand unit and integration tests alongside feature work ([`test-units.md`](test-units.md)). |
+| Independent workflows without a shared quality gate | Wasted runs and lint/unit failures reaching slower integration stages. | Consolidate into one two-stage pipeline (`Commit Build` → `Secondary Build` in [`continuous-integration.md`](continuous-integration.md), PR `#216`). |
+| Gap between closed child tasks and parent story completion | Child tasks closed (`2/2`) while parent User Story criteria remain partial (e.g., US-38 `#130`). | Separate technical task closure from **PO value acceptance** on the User Story, logging explicit gaps and monitoring task SLA. |
 
-#### Controles por etapa do Req Track
+#### Controls at each Req Track stage
 
-| Etapa | Risco principal | Regra e artefato no DatumLex |
+| Stage | Main risk | Rule and artifact in DatumLex |
 |---|---|---|
-| **Proposta de solução** | Objetivo indefinido ou desconectado da dor real. | Documentar problema, público-alvo, valor e modelo de sustentação em [Product Vision](../product/product-vision.md), [Personas](../product/personas.md), [Market References](../product/market-references.md) e [Proposta Arquitetura/Custos/Suporte v3.0](../presentation/DatumLex_Plano_Arquitetura_Escalabilidade_Custos_Suporte_v3.pdf). |
-| **Requisitos** | Requisitos ambíguos ou mudanças informais não registradas. | Registrar cada alinhamento com data, fonte e impacto em [Client Alignment](../product/client-alignment.md). |
-| **MVP** | Crescimento descontrolado do escopo (*scope creep*) com prazo fixo. | Fixar calendário e custo, flexibilizando o escopo guiado pela Visão em [Product Roadmap](../product/product-roadmap.md) e `Won't Have this time` no [README](../README.md#wont-have-this-time--sprints-13). |
-| **Product Backlog** | Histórias incompletas ou sem ordem de valor de negócio. | Estruturar `Epic → User Story → Task` no [GitHub Project](https://github.com/orgs/DatumLex/projects/1), priorizar com **MoSCoW** e estimar esforço relativo com **Planning Poker** ([guia](../agile/moscow-and-planning-poker.md)). |
-| **Definition of Ready (DoR)** | Iniciar desenvolvimento sem insumos, contrato ou critérios claros. | Validar e registrar o [Definition of Ready](../agile/definition-of-ready.md) antes de mover o item para `Ready`. |
-| **Sprint Backlog** | Falta de dono, visibilidade de bloqueios ou acompanhamento. | Quebrar histórias prontas em tasks atribuídas com dependências explícitas e monitorar prazos de execução (SLA na Sprint 4). |
-| **Controle de versão** | Código sem vínculo com a task ou commit direto na `main`. | Aplicar [Branch Standards](../development/branch-standards.md), [Commit Standards](../development/commit-standards.md) e merge apenas via PR revisado. |
-| **Pipeline CI** | Regressões ou código fora do padrão entrando na `main`. | Bloquear merge via checks obrigatórios em dois estágios ([`continuous-integration.md`](continuous-integration.md)). |
-| **Definition of Done (DoD)** | Encerramento prematuro sem testes ou validação do PO. | Verificar critérios de aceite, evidências de testes/CI, documentação atualizada e parecer explícito do PO ([`definition-of-done.md`](../agile/definition-of-done.md)). |
+| **Solution proposal** | Undefined goal or disconnect from user pain. | Document problem, users, value, and 36-month sustainability in [Product Vision](../product/product-vision.md), [Personas](../product/personas.md), [Market References](../product/market-references.md), and [Architecture, Costs & Support Proposal v3.0](../presentation/DatumLex_Plano_Arquitetura_Escalabilidade_Custos_Suporte_v3.pdf). |
+| **Requirements** | Ambiguous or informal scope changes. | Log every client alignment with date, source, and impact in [Client Alignment](../product/client-alignment.md). |
+| **MVP** | Uncontrolled scope growth under fixed deadlines. | Keep academic schedule and cost fixed while adapting scope guided by the Vision in [Product Roadmap](../product/product-roadmap.md) and `Won't Have this time` in [README](../README.md#wont-have-this-time--sprints-13). |
+| **Product Backlog** | Incomplete stories or unclear business priority. | Organize `Epic → User Story → Task` in the [GitHub Project](https://github.com/orgs/DatumLex/projects/1), prioritize with **MoSCoW**, and estimate relative effort with **Planning Poker** ([guide](../agile/moscow-and-planning-poker.md)). |
+| **Definition of Ready (DoR)** | Starting work without clear inputs or acceptance criteria. | Check and record [Definition of Ready](../agile/definition-of-ready.md) before moving an item to `Ready`. |
+| **Sprint Backlog** | Missing owners, hidden blockers, or stale tasks. | Break ready stories into assigned tasks with clear dependencies and track execution deadlines (SLA monitor in Sprint 4). |
+| **Version control** | Code not linked to tasks or direct pushes to `main`. | Follow [Branch Standards](../development/branch-standards.md), [Commit Standards](../development/commit-standards.md), and merge only via reviewed Pull Requests. |
+| **CI Pipeline** | Broken code or regressions reaching `main`. | Block merges with mandatory two-stage CI checks ([`continuous-integration.md`](continuous-integration.md)). |
+| **Definition of Done (DoD)** | Premature closure without tests or PO validation. | Verify acceptance criteria, test/CI evidence, updated docs, and explicit PO review ([`definition-of-done.md`](../agile/definition-of-done.md)). |
 
 ---
 
-### 3. Responsáveis (Pessoas → Processos → Ferramentas)
+### 3. Responsibilities (People → Processes → Tools)
 
-| Papel | Foco no Scrum | Atribuição no Req Track |
+| Role | Scrum focus | Responsibility in Req Track |
 |---|---|---|
-| **Product Owner (PO)** — Pedro Mattos | Macrogestão (Visão, ROI, escopo, priorização, releases) | Levantar dores com o cliente (Xertica), manter Product Vision, Roadmap e Backlog ordenado por valor de negócio, validar critérios de aceite, registrar parecer de PO e gerenciar gaps. |
-| **Scrum Master (SM)** — Ed Wilson | Processos e remoção de impedimentos | Facilitar cerimônias (Planning, Daily, Review, Retrospectiva), zelar pela coerência do board, apoiar rastreabilidade documental e atuar em escalonamentos de bloqueio/SLA. |
-| **Desenvolvedores** — Abimael Souza, Johnatan Coelho | Microgestão e entrega técnica | Quebrar histórias em tasks, confirmar prontidão técnica (DoR), criar branches/commits/PRs vinculados às issues, implementar código e testes automatizados. |
-| **Revisor / QA (responsabilidade compartilhada)** | Qualidade e verificação independente | Revisar PRs de forma independente, verificar aderência aos critérios de aceite, evidências de teste e conformidade com o DoD antes do merge. |
-| **DevOps** | Automação e confiabilidade da entrega | Manter CI em dois estágios, template de rastreabilidade de PR, monitoramento de SLA, controle de CD e evidências auditáveis. |
+| **Product Owner (PO)** — Pedro Mattos | Macro management (Vision, ROI, scope, priority, releases) | Capture client needs (Xertica), maintain Product Vision, Roadmap, and value-ordered Backlog, review acceptance criteria, record PO acceptance, and manage gaps. |
+| **Scrum Master (SM)** — Ed Wilson | Process and impediment removal | Facilitate Scrum events (Planning, Daily, Review, Retrospective), protect board accuracy, support traceability docs, and handle blocker/SLA escalations. |
+| **Developers** — Abimael Souza, Johnatan Coelho | Micro management and technical delivery | Break stories into tasks, confirm technical readiness (DoR), link branches/commits/PRs to issues, and implement code and automated tests. |
+| **Reviewer / QA (shared team responsibility)** | Quality and independent verification | Review PRs independently, verify acceptance criteria, test results, and DoD compliance before merge. |
+| **DevOps** | Automation and delivery reliability | Maintain two-stage CI, PR traceability template, SLA monitoring, controlled CD, and auditable evidence. |
 
 ---
 
-### 4. Evolução do MVP — Planejado vs. Realizado (Sprints 1 a 4)
+### 4. MVP Evolution — Planned vs. Delivered (Sprints 1 to 4)
 
-A entrega seguiu o princípio ágil de **prazo fixo** (calendário acadêmico imutável) com **escopo adaptado pela Visão e pela evidência técnica real**:
+Delivery followed fixed academic sprint deadlines while adapting scope based on Product Vision and real technical findings:
 
-| Marco / Sprint | Escopo planejado | Escopo efetivamente entregue e ajustes reais | Evidência principal |
+| Milestone / Sprint | Planned scope | Actually delivered scope and real adjustments | Main evidence |
 |---|---|---|---|
-| **Sprint 1** *(Set/2026)* | Pipeline DataJud → DW PostgreSQL → API → Dashboard para **TJDFT** (Responsabilidade Civil, a partir de 2023) com indicador inicial de mérito. | **Entregue:** coleta DataJud do **TJDFT**, modelo dimensional, primeiros indicadores de mérito, gráficos e filtros iniciais no painel. | `88/89` issues da Sprint 1 fechadas; apresentação Sprint 1. |
-| **Sprint 2** *(Out/2026)* | Aprofundar Responsabilidade Civil com TJDFT + STJ + BDJur, NLP explicável, filtros multiselect e exportação em **PDF** (antecipada da Sprint 3 em 22–25/09). | **Entregue com pivô documentado:** incorporação de **TJSP** (`TJDFT + TJSP`), leitura de ementas, NLP inicial e exportação em **PDF**. O **BDJur** apresentou bloqueio técnico de acesso (documentado na [PR #180](https://github.com/DatumLex/datumlex-core/pull/180)), motivando a adoção de **Pangea/BNP** e **Senado RIL** como fontes oficiais abertas. | `34/46` issues fechadas; PRs `#178`–`#192`. |
-| **Sprint 3 Review** *(23/11/2026 — `main`)* | Exportação em **XLSX (US-38)**, narrativas fundamentadas com IA (**US-39**), expansão de assuntos e fluxo profissional. | **Entregue na `main` e demonstrado ao cliente:** expansão para **9 tribunais** (`STJ`, `TJDFT`, `TJSP`, `TJMG`, `TJRJ`, `TJRS`, `TJPR`, `TRF1`, `TRF3`), quase **28 mil registros oficiais** (`13.594` DataJud + `11.403` jurisprudência + `2.771` precedentes + `142` doutrinas), **248 vínculos** de precedentes (NLP léxico), **8 acórdãos / 24 evidências literais** (NLP v2), **exportação em Excel (`.xlsx`)**, dois assistentes com **Google Gemini** fundamentados nas fontes e **398 testes aprovados**. Também foi adotado controle de acesso RBAC (`Master / Admin / Padrão`) por tribunal para segurança e governança, preservando o painel analítico único. | PRs `#197`, `#198`, `#199`, `#200`, `#201`, `#203`, `#205`; apresentação Sprint 3 (`23/11`). |
-| **Hardening Feira de Soluções** *(25/11–03/12/2026 — branch `fix/recover-datumlex-delivery`)* | Consolidar arquitetura em nuvem, proposta de custos/suporte 36 meses e evolução do NLP para a Feira de Soluções. | **Demonstrado ao cliente e documentado no PDF v3.0:** expansão do acervo para **32.000+ registros** e **46 decisões / 135 evidências**, motor `spaCy + scikit-learn TF-IDF` e Quality Gate no SonarCloud na [PR #208](https://github.com/DatumLex/datumlex-core/pull/208) *(mantida fora da `main` — status `CLOSED` sem merge; a `main` preservou a linha base de `23/11`)*. Após a Feira de Soluções (`03/12`), o backend no Railway foi desativado para evitar cobranças em nuvem. | [PDF v3.0](../presentation/DatumLex_Plano_Arquitetura_Escalabilidade_Custos_Suporte_v3.pdf); [sprint-3-delivery.md](../agile/sprint-3-delivery.md). |
-| **Sprint 4 — Engenharia e DevOps** *(Dez/2026 — `main`)* | Comprovar `Desenvolvimento != DevOps` com Req Track, CI, testes unitários/PostgreSQL, CD controlado e monitoramento (`#209`–`#214`, `#219`). | **Em validação na `main`:** Ruff estrito ([PR #215](https://github.com/DatumLex/datumlex-core/pull/215)), CI em 2 estágios + template de PR ([PR #216](https://github.com/DatumLex/datumlex-core/pull/216)), monitor de SLA ([PR #217](https://github.com/DatumLex/datumlex-core/pull/217)), ampliação de testes unitários ([PR #218](https://github.com/DatumLex/datumlex-core/pull/218), [PR #221](https://github.com/DatumLex/datumlex-core/pull/221)), controle de CD no Render e saúde da API ([PR #220](https://github.com/DatumLex/datumlex-core/pull/220)) e este documento de **Req Track (`#209`)**. | [continuous-integration.md](continuous-integration.md), [continuous-deployment.md](continuous-deployment.md), [test-units.md](test-units.md) e este documento. |
+| **Sprint 1** *(Sep/2026)* | DataJud → PostgreSQL DW → API → Dashboard pipeline for **TJDFT** (Civil Liability, 2023+) with initial merit indicator. | **Delivered:** **TJDFT** DataJud ingestion, dimensional model, initial merit indicators, charts, and dashboard filters. | `88/89` Sprint 1 issues closed; Sprint 1 review deck. |
+| **Sprint 2** *(Oct/2026)* | Deepen Civil Liability with TJDFT + STJ + BDJur, explainable NLP, multiselect filters, and **PDF** export (moved from Sprint 3 on Sept 22–25). | **Delivered with documented pivot:** added **TJSP** (`TJDFT + TJSP`), decision summary reading, initial NLP, and **PDF** export. **BDJur** hit technical access blockers (documented in [PR #180](https://github.com/DatumLex/datumlex-core/pull/180)), so the team pivoted to **Pangea/BNP** and **Senado RIL**. | `34/46` issues closed; PRs `#178`–`#192`. |
+| **Sprint 3 Review** *(Nov 23, 2026 — `main`)* | **XLSX export (US-38)**, source-grounded AI narratives (**US-39**), expanded subjects, and professional workflow. | **Delivered on `main` and demoed to client:** expanded to **9 courts** (`STJ`, `TJDFT`, `TJSP`, `TJMG`, `TJRJ`, `TJRS`, `TJPR`, `TRF1`, `TRF3`), ~**28k official records** (`13,594` DataJud + `11,403` jurisprudence + `2,771` precedents + `142` doctrines), **248** lexical precedent links, **8 decisions / 24 literal evidences** (NLP v2), **Excel (`.xlsx`) export**, two **Google Gemini** source-grounded chats, and **398 passing tests**. Administrative RBAC (`Master / Admin / Padrão`) by court was added for security while keeping one shared analytical dashboard. | PRs `#197`, `#198`, `#199`, `#200`, `#201`, `#203`, `#205`; Sprint 3 presentation (`Nov 23`). |
+| **Solutions Fair Hardening** *(Nov 25 – Dec 3, 2026 — branch `fix/recover-datumlex-delivery`)* | Consolidate cloud architecture, 36-month cost/support proposal, and NLP upgrades for the Solutions Fair. | **Demoed to client and recorded in PDF v3.0:** expanded dataset to **32,000+ records** and **46 curated decisions / 135 literal evidences**, `spaCy + scikit-learn TF-IDF` engine, and SonarCloud Quality Gate in [PR #208](https://github.com/DatumLex/datumlex-core/pull/208) *(kept outside `main` — `CLOSED` without merge; `main` retained the Nov 23 baseline)*. After the Solutions Fair (`Dec 3`), the Railway backend was shut down to avoid cloud charges. | [PDF v3.0](../presentation/DatumLex_Plano_Arquitetura_Escalabilidade_Custos_Suporte_v3.pdf); [sprint-3-delivery.md](../agile/sprint-3-delivery.md). |
+| **Sprint 4 — Engineering & DevOps** *(Dec/2026 — `main`)* | Demonstrate `Development != DevOps` with Req Track, CI, unit/PostgreSQL tests, controlled CD, and monitoring (`#209`–`#214`, `#219`). | **In validation on `main`:** strict Ruff ([PR #215](https://github.com/DatumLex/datumlex-core/pull/215)), two-stage CI + PR template ([PR #216](https://github.com/DatumLex/datumlex-core/pull/216)), SLA monitor ([PR #217](https://github.com/DatumLex/datumlex-core/pull/217)), expanded unit tests ([PR #218](https://github.com/DatumLex/datumlex-core/pull/218), [PR #221](https://github.com/DatumLex/datumlex-core/pull/221)), gated Render CD and API health check ([PR #220](https://github.com/DatumLex/datumlex-core/pull/220)), and this **Req Track (`#209`)** deliverable. | [continuous-integration.md](continuous-integration.md), [continuous-deployment.md](continuous-deployment.md), [test-units.md](test-units.md), and this document. |
 
 ---
 
-### 5. Estudo de Caso Ponta a Ponta (Issue `#209`): US-38 — Export Research Data as a Spreadsheet
+### 5. End-to-End Case Study (Issue `#209`): US-38 — Export Research Data as a Spreadsheet
 
-Conforme especificado na task [#209](https://github.com/DatumLex/datumlex-core/issues/209), a rastreabilidade completa é demonstrada abaixo usando a **US-38 (`#130`)** — do pedido original do cliente até o código, os testes, os gaps reais e as ações corretivas.
+As requested in task [#209](https://github.com/DatumLex/datumlex-core/issues/209), full traceability is shown below using **US-38 (`#130`)** — from the original client need to code, tests, documented gaps, and Sprint 4 process fixes.
 
-#### Etapa 5.1 — Necessidade do Cliente → Proposta de Solução → Requisito
+#### Step 5.1 — Client Need → Solution Proposal → Requirement
 
-| Elo | Evidência verificável | Síntese |
+| Link | Verifiable evidence | Summary |
 |---|---|---|
-| **Visão e Dores** | [product-vision.md](../product/product-vision.md) · [personas.md](../product/personas.md#persona-3--researcher-or-legal-operations-professional-secondary) | Advogados, pesquisadores e profissionais de *legal operations* perdem tempo consolidando portais fragmentados e precisam exportar evidências estruturadas com metadados para continuar análises fora da plataforma. |
-| **Pedido original do cliente (Xertica)** | [client-alignment.md](../product/client-alignment.md#decision-history) *(troca de 15/09/2026, ~00:33–00:44)* | Em resposta às 9 perguntas do PO, o cliente destacou que a exportação em **PDF e planilha** é importante para uso profissional: o PDF apoia pareceres e reuniões com clientes, enquanto a **planilha** apoia pesquisa aprofundada e operações jurídicas. |
-| **Decisão de escopo e release** | [client-alignment.md](../product/client-alignment.md#september-22-proposal-and-september-25-review) *(22/09 e 25/09/2026)* | O PO propôs antecipar o PDF para a Sprint 2 e manter a exportação em **planilha (XLSX)** na **Sprint 3**; o cliente validou essa sequência em 25/09, reconciliada no backlog em 07/10. |
-| **Roadmap** | [product-roadmap.md](../product/product-roadmap.md#sprint-3--exports-grounded-narratives-and-expanded-subjects) | Consolida a exportação XLSX como parte do objetivo oficial da Sprint 3 (`02/11` a `22/11/2026`). |
+| **Vision & Pain Points** | [product-vision.md](../product/product-vision.md) · [personas.md](../product/personas.md#persona-3--researcher-or-legal-operations-professional-secondary) | Lawyers, researchers, and legal operations staff spend repetitive time collecting fragmented court portals and need structured spreadsheet exports with metadata to audit and continue analysis outside the app. |
+| **Original client request (Xertica)** | [client-alignment.md](../product/client-alignment.md#decision-history) *(Sept 15, 2026 exchange, ~00:33–00:44)* | Answering the PO's 9 questions, the client confirmed that both **PDF and spreadsheet** exports are important: PDF supports legal opinions and client meetings, while **spreadsheets** support deeper research and legal operations. |
+| **Scope & release decision** | [client-alignment.md](../product/client-alignment.md#september-22-proposal-and-september-25-review) *(Sept 22 & Sept 25, 2026)* | The PO proposed moving PDF to Sprint 2 and keeping **spreadsheet (XLSX)** export in **Sprint 3**; the client endorsed this sequence on Sept 25, reconciled in the backlog on Oct 7. |
+| **Roadmap** | [product-roadmap.md](../product/product-roadmap.md#sprint-3--exports-grounded-narratives-and-expanded-subjects) | Sets XLSX export as part of the official Sprint 3 delivery (`Nov 2 – Nov 22, 2026`). |
 
-#### Etapa 5.2 — Product Backlog (Epic → User Story → Critérios de Aceite)
+#### Step 5.2 — Product Backlog (Epic → User Story → Acceptance Criteria)
 
-| Nível | Item / Link | Detalhes registrados |
+| Level | Item / Link | Recorded details |
 |---|---|---|
-| **Visão de Produto (README)** | [US-16 no Product Backlog](../README.md#product-backlog) | *Should Have* · `5 SP` · Sprint 3 — *"As a legal operations professional, I want to export filtered evidence and analytical metadata to XLSX, so that I can audit and continue the research in a spreadsheet."* *(Nota: a numeração de produto no README é independente da numeração de implementação no GitHub Project, conforme documentado em [moscow-and-planning-poker.md](../agile/moscow-and-planning-poker.md#keep-the-readme-and-project-consistent)).* |
-| **Epic** | [#126 — Epic 11: Professional Reports, Exports, and Grounded AI](https://github.com/DatumLex/datumlex-core/issues/126) | Milestone: `Sprint 3` · Agrupa `US-38 (#130)` e `US-39 (#133)` após a movimentação do PDF (`#127`) para a Sprint 2 (`#160`). |
-| **User Story (Implementação)** | [#130 — US-38: Export Research Data as a Spreadsheet](https://github.com/DatumLex/datumlex-core/issues/130) | **Prioridade:** `Should Have` · **Estimate:** `5 SP` (Fibonacci) · **Milestone:** `Sprint 3` · **Status na issue:** `OPEN` *(mantida aberta por rigor de DoD devido a gaps parciais listados na Seção 5.6)*. |
+| **Product View (README)** | [US-16 in Product Backlog](../README.md#product-backlog) | `Should Have` · `5 SP` · Sprint 3 — *"As a legal operations professional, I want to export filtered evidence and analytical metadata to XLSX, so that I can audit and continue the research in a spreadsheet."* *(Product README IDs and Project implementation IDs are independent, as explained in [moscow-and-planning-poker.md](../agile/moscow-and-planning-poker.md#keep-the-readme-and-project-consistent)).* |
+| **Epic** | [#126 — Epic 11: Professional Reports, Exports, and Grounded AI](https://github.com/DatumLex/datumlex-core/issues/126) | Milestone: `Sprint 3` · Groups `US-38 (#130)` and `US-39 (#133)` after PDF (`#127`) moved to Sprint 2 (`#160`). |
+| **User Story (Implementation)** | [#130 — US-38: Export Research Data as a Spreadsheet](https://github.com/DatumLex/datumlex-core/issues/130) | **Priority:** `Should Have` · **Estimate:** `5 SP` (Fibonacci) · **Milestone:** `Sprint 3` · **State:** `OPEN` *(kept open under DoD rigor due to partial criteria listed in Section 5.6)*. |
 
-**Critérios de Aceite originais da US-38 (`#130`):**
+**Original Acceptance Criteria of US-38 (`#130`):**
 1. *The workbook separates summary, source records, theses, methodology, and data dictionary information.*
 2. *Columns, units, nulls, exclusions, IDs, and source links are documented.*
 3. *Exported rows and aggregates reconcile with the selected analytical context.*
 
-#### Etapa 5.3 — Verificação do Definition of Ready (DoR) na US-38 (`#130`)
+#### Step 5.3 — Definition of Ready (DoR) Check on US-38 (`#130`)
 
-Aplicando o checklist oficial de [definition-of-ready.md](../agile/definition-of-ready.md#readiness-checklist) sobre o estado da `#130` na entrada da Sprint 3:
+Applying the [definition-of-ready.md](../agile/definition-of-ready.md#readiness-checklist) checklist to `#130` entering Sprint 3:
 
-| Critério do DoR | Evidência disponível antes da Sprint 3 | Situação |
+| DoR Criterion | Evidence available before Sprint 3 | Status |
 |---|---|---|
-| **Objetivo e escopo claros** | User Story no formato 3 Cs (`As a / I want / so that`), parent Epic `#126`, escopo e fronteiras explícitas no corpo da `#130`. | ✅ Atendido |
-| **Critérios de aceite verificáveis** | 3 critérios objetivos listados no corpo da `#130` + detalhamento técnico de segurança (textos longos, formula injection, caracteres especiais, limites) na `#131`. | ✅ Atendido |
-| **Regras e insumos suficientes** | Referências ao contexto analítico canônico (`#165` / `#164`), dicionário de dados (`#104`) e esquema de evidências (`#114`). | ✅ Atendido |
-| **Dependências de início resolvidas** | Filtros dinâmicos e base DataJud/corpus integrados na Sprint 2 (`#164`, `#127`). | ✅ Atendido |
-| **Acesso disponível** | Repositório `datumlex-core`, ambiente Python/Django e permissões de desenvolvimento ativos para o time. | ✅ Atendido |
-| **Plano viável e estimativa** | Estimativa de `5 SP` definida em `17/09/2026` ([user-stories.md](../agile/user-stories.md#sprint-3)) e tarefas filhas `#131`/`#132` atribuídas a `JohnatanCoelho`. | ⚠️ Parcial *(faltou assignee na história pai `#130` e datas de início registradas)* |
-| **Validação planejada** | Seções `Evidence` e `Completion evidence` definidas em `#130`, `#131` e `#132`. | ✅ Atendido |
-| **Registro formal de `Readiness review`** | Não houve comentário formal de `Readiness review` na `#130` antes do início da implementação. | ❌ **Gap #1** *(registrado na Seção 5.6 e corrigido no processo da Sprint 4)* |
+| **Clear outcome and scope** | User Story in `As a / I want / so that` format, parent Epic `#126`, scope and boundaries written in `#130`. | ✅ Met |
+| **Verifiable acceptance criteria** | 3 clear criteria in `#130` + technical safety rules (long text, formula injection, special characters, export limits) in `#131`. | ✅ Met |
+| **Sufficient rules and inputs** | Links to canonical analytical context (`#165` / `#164`), data dictionary (`#104`), and evidence schema (`#114`). | ✅ Met |
+| **Start dependencies resolved** | Dynamic filters and DataJud/corpus baseline integrated in Sprint 2 (`#164`, `#127`). | ✅ Met |
+| **Access available** | `datumlex-core` repository, Python/Django environment, and developer permissions available. | ✅ Met |
+| **Feasible plan & estimate** | `5 SP` adopted on `2026-09-17` ([user-stories.md](../agile/user-stories.md#sprint-3)) and child tasks `#131`/`#132` assigned to `JohnatanCoelho`. | ⚠️ Partial *(parent `#130` had no assignee or recorded start dates)* |
+| **Validation planned** | `Evidence` and `Completion evidence` sections defined on `#130`, `#131`, and `#132`. | ✅ Met |
+| **Formal `Readiness review` comment** | No formal `Readiness review` comment was logged on `#130` before implementation started. | ❌ **Gap G-01** *(recorded in Section 5.6 and fixed in Sprint 4)* |
 
-#### Etapa 5.4 — Sprint Backlog → Controle de Versão (Tasks, Branch, Commits, PRs e Código)
+#### Step 5.4 — Sprint Backlog → Version Control (Tasks, Branch, Commits, PRs, Code)
 
-| Elo | Artefato / Link verificável | Data / Responsável | Observação de rastreabilidade |
+| Link | Verifiable artifact | Date / Owner | Traceability note |
 |---|---|---|---|
-| **Task 1 (Contrato)** | [#131 — TASK: Specify the spreadsheet export contract](https://github.com/DatumLex/datumlex-core/issues/131) | Fechada · `JohnatanCoelho` | Vinculada à `#130`; fechada apontando evidência técnica da PR `#197`, mas sem arquivo separado de contrato (**Gap #2**). |
-| **Task 2 (Implementação e Testes)** | [#132 — TASK: Implement and test spreadsheet export](https://github.com/DatumLex/datumlex-core/issues/132) | Fechada em `2026-11-13` · `JohnatanCoelho` | Comentário de entrega com validação dos 6 testes automatizados e comentário de rastreabilidade em `2026-11-18`. |
-| **Branch** | `feat/132-Implement-spreadsheet-export` | `JohnatanCoelho` | Segue o padrão `<type>/<issue-number>-<description>` de [branch-standards.md](../development/branch-standards.md), vinculando explicitamente à `#132`. |
-| **Commit principal** | [`2630d2b`](https://github.com/DatumLex/datumlex-core/commit/2630d2be5bc308a5944c644a3b1d5e912bdf8925) (`feat: new export in excel the datas`) | `2026-11-13` · `JohnatanCoelho` | Implementa o gerador OOXML (`.xlsx`), rota `/api/report.xlsx/`, botão de download no frontend e 6 testes. *Não continha `Refs #132` no corpo do commit* (**Gap #3**). |
-| **Pull Request principal** | [PR #197 — `feat: new export in excel the datas`](https://github.com/DatumLex/datumlex-core/pull/197) | Merged `2026-11-13` na `main` | Arquivos alterados: `backend/src/routes/excel_report.py`, `backend/src/services/excel_report.py`, `backend/tests/test_excel_report.py`, `backend/config/urls.py`, `backend/src/accounts/middleware.py`, `backend/README.md`, `frontend/src/App.jsx`, `frontend/src/api.js`. |
-| **Pull Request complementar (Filtros)** | [PR #200 — `fix(filters): group duplicate CNJ subject names...`](https://github.com/DatumLex/datumlex-core/pull/200) (commit [`f477e89`](https://github.com/DatumLex/datumlex-core/commit/f477e8956d29d1d145fbbb54ca3cfa734aa61de2)) | Merged `2026-11-16` na `main` · `Bima0195` | Garantiu filtragem por assuntos agrupados da TPU/CNJ e contagens sem duplicidade também na exportação. |
-| **Código-fonte auditável na `main`** | [`backend/src/routes/excel_report.py`](https://github.com/DatumLex/datumlex-core/blob/main/backend/src/routes/excel_report.py) · [`backend/src/services/excel_report.py`](https://github.com/DatumLex/datumlex-core/blob/main/backend/src/services/excel_report.py) | `main` | Gera workbook `.xlsx` válido com 4 abas (`Documentos`, `Indicadores`, `Trimestres`, `Contexto`), proteção contra *formula injection* (`t="inlineStr"`), remoção de caracteres XML inválidos, preservação de zeros à esquerda em números CNJ e `Cache-Control: no-store`. |
+| **Task 1 (Contract)** | [#131 — TASK: Specify the spreadsheet export contract](https://github.com/DatumLex/datumlex-core/issues/131) | Closed · `JohnatanCoelho` | Linked to `#130`; closed referencing PR `#197` code without a separate written contract file (**Gap G-02**). |
+| **Task 2 (Implementation & Tests)** | [#132 — TASK: Implement and test spreadsheet export](https://github.com/DatumLex/datumlex-core/issues/132) | Closed `2026-11-13` · `JohnatanCoelho` | Delivery comment with 6 passing tests + traceability follow-up comment on `2026-11-18`. |
+| **Branch** | `feat/132-Implement-spreadsheet-export` | `JohnatanCoelho` | Follows `<type>/<issue-number>-<description>` from [branch-standards.md](../development/branch-standards.md), explicitly referencing `#132`. |
+| **Main Commit** | [`2630d2b`](https://github.com/DatumLex/datumlex-core/commit/2630d2be5bc308a5944c644a3b1d5e912bdf8925) (`feat: new export in excel the datas`) | `2026-11-13` · `JohnatanCoelho` | Adds OOXML (`.xlsx`) generator, `/api/report.xlsx/` route, frontend download action, and 6 tests. *Omitted `Refs #132` in commit message* (**Gap G-03**). |
+| **Main Pull Request** | [PR #197 — `feat: new export in excel the datas`](https://github.com/DatumLex/datumlex-core/pull/197) | Merged `2026-11-13` into `main` | Files changed: `backend/src/routes/excel_report.py`, `backend/src/services/excel_report.py`, `backend/tests/test_excel_report.py`, `backend/config/urls.py`, `backend/src/accounts/middleware.py`, `backend/README.md`, `frontend/src/App.jsx`, `frontend/src/api.js`. |
+| **Follow-up PR (Filters)** | [PR #200 — `fix(filters): group duplicate CNJ subject names...`](https://github.com/DatumLex/datumlex-core/pull/200) (commit [`f477e89`](https://github.com/DatumLex/datumlex-core/commit/f477e8956d29d1d145fbbb54ca3cfa734aa61de2)) | Merged `2026-11-16` into `main` · `Bima0195` | Preserved grouped CNJ subject filters and duplicate-free counts in exports. |
+| **Auditable Source Code on `main`** | [`backend/src/routes/excel_report.py`](https://github.com/DatumLex/datumlex-core/blob/main/backend/src/routes/excel_report.py) · [`backend/src/services/excel_report.py`](https://github.com/DatumLex/datumlex-core/blob/main/backend/src/services/excel_report.py) | `main` | Builds a valid `.xlsx` workbook inside a PostgreSQL `REPEATABLE READ READ ONLY` transaction with 4 sheets (`Documentos`, `Indicadores`, `Trimestres`, `Contexto`), formula-injection protection (`t="inlineStr"`), invalid XML stripping, leading-zero preservation for CNJ IDs, and `Cache-Control: no-store`. |
 
-#### Etapa 5.5 — Evidências de Testes e Validação (Filtros, Registros e Segurança)
+#### Step 5.5 — Test & Validation Evidence (Filters, Records, and Safety)
 
-| Evidência | Link / Fonte | O que comprova objetivamente |
+| Evidence | Link / Source | What it proves |
 |---|---|---|
-| **Suíte automatizada de exportação XLSX (6 testes)** | [`backend/tests/test_excel_report.py`](https://github.com/DatumLex/datumlex-core/blob/main/backend/tests/test_excel_report.py) | 1) `test_all_documents_filters_and_types`: consulta `/api/report.xlsx/?start=2023-01-01&end=2023-12-31&subject=10433` retorna HTTP `200`, `Content-Type` `spreadsheetml.sheet`, `Cache-Control: no-store`, cabeçalho + **105 registros esperados = 106 linhas**, número CNJ preservado como `inlineStr` (`00000000020238070001`), e filtros sem resultado (`start=2024-...` ou `subject=999999`) retornam apenas a linha de cabeçalho (`1` linha).<br/>2) `test_permissions_validation_and_method`: usuário autorizado só no TJDFT recebe `403` para `STJ`/`TJDFT,STJ`, `400` para data `< 2010` ou `outcome=granted`, `405` em `POST`, e `401` sem autenticação.<br/>3) `test_formula_text_xml_escaping_and_numbers`: textos iniciando com `=HYPERLINK(...)` são gravados como texto literal (zero tags `<f>` de fórmula).<br/>4) `test_explicit_utf8_and_unicode_roundtrip`: acentos, símbolos e caracteres Unicode preservados em UTF-8 estrito.<br/>5) `test_malformed_controls_and_surrogates`: caracteres de controle/surrogates removidos sem corromper o XML.<br/>6) `test_large_unicode_export_and_literal_formula_prefixes`: exportação de **10.000 linhas** sem fórmulas executáveis (`=`, `+`, `-`, `@`). |
-| **Execução da suíte no CI em 2 estágios (`main`)** | [GitHub Actions Run #48445321320](https://github.com/DatumLex/datumlex-core/actions/runs/48445321320) *(via [PR #216](https://github.com/DatumLex/datumlex-core/pull/216))* | Executa `backend/tests/test_excel_report.py` no **Secondary Build com PostgreSQL isolado** (291 testes PostgreSQL aprovados na validação mais recente descrita em [`continuous-integration.md`](continuous-integration.md#7-resultados-e-evid%C3%AAncias)). |
-| **Evidência de download via navegador (auditoria Sprint 3)** | `auditoria/evidencias/browser-exports.log` *(registrado na auditoria da entrega)* | Confirmou download de arquivo `.xlsx` válido (assinatura ZIP no cabeçalho) e resposta HTTP `200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` no endpoint `/api/report.xlsx/`. |
+| **Automated XLSX test suite (6 tests)** | [`backend/tests/test_excel_report.py`](https://github.com/DatumLex/datumlex-core/blob/main/backend/tests/test_excel_report.py) | 1) `test_all_documents_filters_and_types`: `GET /api/report.xlsx/?start=2023-01-01&end=2023-12-31&subject=10433` returns HTTP `200`, `spreadsheetml.sheet` content type, `Cache-Control: no-store`, header + **105 expected rows = 106 rows**, CNJ ID preserved as `inlineStr` (`00000000020238070001`), and empty filters (`start=2024-...` or `subject=999999`) return only the header row (`1` row).<br/>2) `test_permissions_validation_and_method`: TJDFT-only user gets `403` for `STJ`/`TJDFT,STJ`, `400` for `< 2010` or `outcome=granted`, `405` on `POST`, and `401` when logged out.<br/>3) `test_formula_text_xml_escaping_and_numbers`: `=HYPERLINK(...)` is saved as literal text (zero `<f>` formula tags).<br/>4) `test_explicit_utf8_and_unicode_roundtrip`: accents, symbols, and Unicode preserved in strict UTF-8.<br/>5) `test_malformed_controls_and_surrogates`: invalid control chars/surrogates stripped cleanly.<br/>6) `test_large_unicode_export_and_literal_formula_prefixes`: **10,000-row** export with zero executable formulas (`=`, `+`, `-`, `@`). |
+| **Two-stage CI run on `main`** | [GitHub Actions Run #48445321320](https://github.com/DatumLex/datumlex-core/actions/runs/48445321320) *(via [PR #216](https://github.com/DatumLex/datumlex-core/pull/216))* | Executes `backend/tests/test_excel_report.py` in the isolated PostgreSQL **Secondary Build** (`291` PostgreSQL tests passing in the latest validation recorded in [`continuous-integration.md`](continuous-integration.md)). |
+| **Browser export verification (Sprint 3 audit)** | `auditoria/evidencias/browser-exports.log` *(Sprint 3 audit log)* | Confirmed valid `.xlsx` download (ZIP signature header) and HTTP `200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` from `/api/report.xlsx/`. |
 
-#### Etapa 5.6 — Registro Explícito de Gaps (Critério 4 da `#209`) e Melhorias Implantadas na Sprint 4
+#### Step 5.6 — Explicit Gap Log (Issue `#209` Criterion 4) and Sprint 4 Process Fixes
 
-Em aderência direta ao critério *"Record any missing link as a gap"* da issue `#209`, os elos ausentes ou parciais encontrados na auditoria da US-38 estão registrados abaixo:
+Following issue `#209`'s rule (*"Record any missing link as a gap"*), every missing or partial link found in the US-38 audit is logged below:
 
-| ID | Etapa afetada | Gap real identificado na auditoria | Impacto / Situação na US-38 (`#130`) | Ação corretiva já implantada ou planejada |
+| ID | Stage | Real gap found in audit | Impact on US-38 (`#130`) | Corrective action applied or planned |
 |---|---|---|---|---|
-| **G-01** | **DoR** | Ausência de comentário formal de `Readiness review` na `#130` e de data real de início em `#131`/`#132` antes do início da codificação. | Rastreabilidade temporal da entrada na Sprint 3 precisou ser reconstruída a partir da data do commit (`13/11`). | Na Sprint 4, o PO aplicou o `Readiness review` antes de iniciar `#209` (`09/12`) e o template de PR passou a exigir seção explícita de **Readiness (DoR)**. |
-| **G-02** | **Sprint Backlog / Especificação (`#131`)** | A task `#131` (*Specify the spreadsheet export contract*) foi fechada sem documento de contrato separado, apenas referenciando a implementação da PR `#197`. | Contrato da planilha existe no código (`excel_report.py`) e nos testes, mas não em documento versionado prévio à codificação. | Documentado explicitamente no comentário de `18/11` na `#131` e neste mapa de rastreabilidade; próximas entregas exigem contrato versionado antes do fechamento de task de especificação. |
-| **G-03** | **Version Control (`#132` / PR `#197`)** | O commit `2630d2b` e a descrição da PR `#197` não incluíram `Refs #132` / `Resolves #132` (vínculo existia apenas no nome da branch `feat/132-...` e foi complementado em comentário posterior em `18/11`). | Quebra parcial do rastreamento automático Git → Issue na data do merge. | Na Sprint 4, [PR #216](https://github.com/DatumLex/datumlex-core/pull/216) adicionou [`.github/pull_request_template.md`](https://github.com/DatumLex/datumlex-core/blob/main/.github/pull_request_template.md) exigindo `Refs #<task>`, `DoR` e `DoD` em toda PR. |
-| **G-04** | **Critérios de Aceite / Produto (US-38 `#130`)** | Os critérios originais da `#130` pediam abas de *summary, source records, **theses**, methodology e **data dictionary*** + *source links*. O código entregue em `routes/excel_report.py` entrega 4 abas (**`Documentos`**, **`Indicadores`**, **`Trimestres`**, **`Contexto`**) — **ainda não inclui** abas dedicadas de **Teses** e **Dicionário de dados**, **links diretos por registro** nem exportação filtrada por `outcome != "all"` (hoje retorna HTTP `400` exigindo `outcome=all`). | Entrega funcional cobre exportação segura e reconciliada dos registros DataJud e indicadores, mas **não satisfaz integralmente** os 3 critérios da `#130`. | Por rigor de DoD, a **US-38 (`#130`) permanece `OPEN` com Aceite Parcial do PO** e backlog de evolução explícito — não foi fechada indevidamente como 100% concluída. |
-| **G-05** | **Aceite do PO / Fechamento** | Não havia parecer formal de `Product Owner acceptance` registrado na `#130` nem na revisão de encerramento da Sprint 3. | Faltava registrar o veredito de valor de negócio e a decisão sobre os itens parciais. | Parecer formal de **Aceite Parcial com Gaps** preparado pelo PO na Sprint 4 para registro na `#130` e validação ao vivo na `#209`. |
+| **G-01** | **DoR** | No formal `Readiness review` comment on `#130` and no actual start date recorded on `#131`/`#132` before coding started. | Sprint 3 start timeline had to be inferred from the commit date (`Nov 13`). | In Sprint 4, the PO logged a `Readiness review` on `#209` (`Dec 9`) before starting work, and the new PR template requires a **Readiness (DoR)** section. |
+| **G-02** | **Sprint Backlog / Spec (`#131`)** | Task `#131` (*Specify the spreadsheet export contract*) was closed without a separate written contract file, citing PR `#197` code instead. | Workbook rules exist in code (`excel_report.py`) and tests, not in a pre-code spec doc. | Documented transparently on `#131` (`Nov 18`) and in this traceability record; future spec tasks require a versioned contract artifact before closure. |
+| **G-03** | **Version Control (`#132` / PR `#197`)** | Commit `2630d2b` and PR `#197` omitted `Refs #132` / `Resolves #132` (only the branch name `feat/132-...` and later comments linked the issue). | Automatic Git → Issue link was incomplete at merge time. | In Sprint 4, [PR #216](https://github.com/DatumLex/datumlex-core/pull/216) added [`.github/pull_request_template.md`](https://github.com/DatumLex/datumlex-core/blob/main/.github/pull_request_template.md) requiring `Refs #<task>`, `DoR`, and `DoD` on every PR. |
+| **G-04** | **Acceptance Criteria / Product (`#130`)** | Original US-38 criteria asked for separate *summary, source records, **theses**, methodology, and **data dictionary*** sheets plus *source links*. Current `routes/excel_report.py` generates 4 sheets (**`Documentos`**, **`Indicadores`**, **`Trimestres`**, **`Contexto`**) — still missing dedicated **Theses** and **Data Dictionary** sheets, per-row **source links**, and `outcome != "all"` filtering (returns HTTP `400`). | Delivery covers safe, filtered DataJud and indicator exports, but does **not** fully satisfy all 3 US-38 criteria. | Under DoD rigor, **US-38 (`#130`) remains `OPEN` with Partial PO Acceptance** and explicit follow-up gaps instead of being falsely marked 100% Done. |
+| **G-05** | **PO Acceptance / Closure** | No formal `Product Owner acceptance` comment existed on `#130` at the end of Sprint 3. | Business value verdict and gap decision were not formally recorded on the story. | PO **Partial Acceptance** review logged on `#130` (`2026-12-11`) and linked to `#209` for professor review. |
 
 ---
 
-### 6. Critérios de aprovação do Req Track (DoD da Issue `#209`)
+### 6. Req Track Completion Criteria (Issue `#209` DoD)
 
-- [x] Necessidade original do cliente vinculada à US-38 (`#130`) e aos seus critérios de aceite.
-- [x] Verificação do Definition of Ready (DoR) aplicada à US-38 com pontos atendidos e lacunas registradas.
-- [x] Vínculo explícito entre `Epic #126` → `US-38 #130` → `Tasks #131/#132` → `branch`, `commits` e `PRs #197/#200` → código-fonte.
-- [x] Evidências de testes automatizados (`test_excel_report.py`), CI (`runs/48445321320`) e validação de exportação vinculadas.
-- [x] Todos os elos ausentes e desvios funcionais registrados transparentemente como gaps (`G-01` a `G-05`).
-- [ ] Revisão ao vivo do exemplo pelo Product Owner com o professor e registro do feedback na issue `#209` *(prevista para `2026-12-11`)*.
+- [x] Original client need linked to US-38 (`#130`) and its acceptance criteria.
+- [x] Definition of Ready (DoR) verified for US-38 with met criteria and gaps recorded.
+- [x] Explicit chain linked from `Epic #126` → `US-38 #130` → `Tasks #131/#132` → `branch`, `commits`, `PRs #197/#200`, and source files.
+- [x] Automated tests (`test_excel_report.py`), CI run (`runs/48445321320`), and export validation linked.
+- [x] All missing links and partial acceptance criteria explicitly logged as gaps (`G-01` to `G-05`).
+- [ ] Live Product Owner walkthrough with the professor (`2026-12-11`) and feedback recorded on `#209`.
 
 ---
 
-### Referências
+### References
 
 - [Issue #209 — Trace Requirements to Delivery](https://github.com/DatumLex/datumlex-core/issues/209)
 - [Product Vision](../product/product-vision.md) · [Personas](../product/personas.md) · [Client Alignment](../product/client-alignment.md) · [Product Roadmap](../product/product-roadmap.md)
 - [Product Backlog (README)](../README.md#product-backlog) · [User Stories Catalog](../agile/user-stories.md) · [MoSCoW & Planning Poker](../agile/moscow-and-planning-poker.md)
 - [Definition of Ready](../agile/definition-of-ready.md) · [Definition of Done](../agile/definition-of-done.md) · [Product Owner Guide](../agile/product-owner-guide.md)
 - [End-to-End Development Process](../development/development-process.md) · [Branch Standards](../development/branch-standards.md) · [Commit Standards](../development/commit-standards.md)
-- [Integração Contínua (CI)](continuous-integration.md) · [Testes Unitários](test-units.md) · [Deploy Contínuo (CD)](continuous-deployment.md)
+- [Continuous Integration (CI)](continuous-integration.md) · [Unit Tests](test-units.md) · [Continuous Deployment (CD)](continuous-deployment.md)

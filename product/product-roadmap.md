@@ -2,7 +2,7 @@
 
 ## Product goal and planning basis
 
-> **Delivery reconciliation (December 11, 2026):** The sprint objectives below preserve the original planning baseline. For the actual **Planned vs. Delivered** progression across Sprints 1–4 (Sprint 1: **TJDFT**; Sprint 2: **TJDFT + TJSP**, PDF, initial NLP, and the documented BDJur → Pangea/BNP + Senado RIL pivot; Sprint 3: **9 courts**, Excel `.xlsx`, Gemini grounded chat, and auditable NLP v2; Sprint 4: DevOps CI/CD/SLA and end-to-end **Req Track** for US-38), see [devops/req-track.md](../devops/req-track.md#4-evolu%C3%A7%C3%A3o-do-mvp--planejado-vs-realizado-sprints-1-a-4).
+> **Delivery reconciliation (December 11, 2026):** The sprint objectives below preserve the original planning baseline. For the actual **Planned vs. Delivered** progression across Sprints 1–4 (Sprint 1: **TJDFT**; Sprint 2: **TJDFT + TJSP**, PDF, initial NLP, and the documented BDJur → Pangea/BNP + Senado RIL pivot; Sprint 3: **9 courts**, Excel `.xlsx`, Gemini grounded chat, and auditable NLP v2; Sprint 4: DevOps CI/CD/SLA and end-to-end **Req Track** for US-38), see [devops/req-track.md](../devops/req-track.md#4-mvp-evolution--planned-vs-delivered-sprints-1-to-4).
 
 Enable lawyers, magistrates, and judicial advisors to move from observed outcomes
 to the legal theses, precedents, and evidence behind them. Depth and cross-source
