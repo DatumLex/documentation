@@ -1,4 +1,4 @@
-# DevOps — Deploy e Entrega Contínua (CD) | DatumLex
+# DevOps — Deploy
 
 ### Introdução
 
